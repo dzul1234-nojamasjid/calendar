@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Khair Companion — Singapore Mosque &amp; Jemaah Calendar</title>
+  <style>
+    /* ==========================================================================
+       1. RELAXING THEME TOKENS (Dark Mosque Green Default, Blue, Sand, Night)
+       ========================================================================== */
+    :root,
+    [data-theme="green"] {
+      --bg-primary: #091d16;
+      --bg-secondary: #0f2c22;
+      --bg-card: #14382b;
+      --bg-card-hover: #194435;
+      --bg-input: #0c241b;
+      --bg-modal: #123327;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --text-primary: #f5f2eb;
+      --text-secondary: #bdd1c8;
+      --text-muted: #86a397;
+      --accent-primary: #d9b44a;
+      --accent-secondary: #34d399;
+      --accent-ink: #0c1813;
+      --accent-soft: rgba(217, 180, 74, 0.14);
+      --alert-bg: rgba(245, 158, 11, 0.16);
+      --alert-border: #f59e0b;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --tag-islamic: #34d399;
+      --tag-sg: #fbbf24;
+      --tag-school: #7dd3fc;
+      --tag-activity: #f472b6;
+      --friday-tint: rgba(52, 211, 153, 0.08);
+    }
+
+    [data-theme="blue"] {
+      --bg-primary: #0a1524;
+      --bg-secondary: #102037;
+      --bg-card: #152a47;
+      --bg-card-hover: #1b3559;
+      --bg-input: #0d1b2f;
+      --bg-modal: #132641;
+      --border-subtle: rgba(125, 211, 252, 0.22);
+      --border-strong: rgba(125, 211, 252, 0.45);
+      --text-primary: #f1f6fc;
+      --text-secondary: #bfd2e6;
+      --text-muted: #829fbb;
+      --accent-primary: #7dd3fc;
+      --accent-secondary: #38bdf8;
+      --accent-ink: #081321;
+      --accent-soft: rgba(125, 211, 252, 0.14);
+      --alert-bg: rgba(251, 191, 36, 0.16);
+      --alert-border: #fbbf24;
+      --shadow-card: 0 10px 28px rgba(2, 10, 24, 0.35);
+      --tag-islamic: #34d399;
+      --tag-sg: #fbbf24;
+      --tag-school: #93c5fd;
+      --tag-activity: #f472b6;
+      --friday-tint: rgba(125, 211, 252, 0.08);
+    }
+
+    [data-theme="yellow"] {
+      --bg-primary: #f4ecda;
+      --bg-secondary: #ece0c5;
+      --bg-card: #fbf6ea;
+      --bg-card-hover: #f3ead3;
+      --bg-input: #efe4ca;
+      --bg-modal: #fbf6ea;
+      --border-subtle: rgba(118, 90, 40, 0.2);
+      --border-strong: rgba(118, 90, 40, 0.42);
+      --text-primary: #292214;
+      --text-secondary: #52452e;
+      --text-muted: #76664a;
+      --accent-primary: #8f6212;
+      --accent-secondary: #1b6950;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(143, 98, 18, 0.12);
+      --alert-bg: rgba(217, 119, 6, 0.14);
+      --alert-border: #b45309;
+      --shadow-card: 0 8px 22px rgba(68, 52, 24, 0.08);
+      --tag-islamic: #15803d;
+      --tag-sg: #b45309;
+      --tag-school: #1d4ed8;
+      --tag-activity: #be185d;
+      --friday-tint: rgba(21, 128, 61, 0.07);
+    }
+
+    [data-theme="charcoal"] {
+      --bg-primary: #111316;
+      --bg-secondary: #181b20;
+      --bg-card: #1f232a;
+      --bg-card-hover: #262b34;
+      --bg-input: #15181d;
+      --bg-modal: #1c2026;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --text-primary: #eef0f4;
+      --text-secondary: #b8c0cc;
+      --text-muted: #848e9c;
+      --accent-primary: #e2b857;
+      --accent-secondary: #6ee7b7;
+      --accent-ink: #111316;
+      --accent-soft: rgba(226, 184, 87, 0.12);
+      --alert-bg: rgba(245, 158, 11, 0.16);
+      --alert-border: #f59e0b;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --tag-islamic: #34d399;
+      --tag-sg: #fbbf24;
+      --tag-school: #60a5fa;
+      --tag-activity: #f472b6;
+      --friday-tint: rgba(255, 255, 255, 0.04);
+    }
+
+    /* ==========================================================================
+       2. BASE STYLES & RESPONSIVE LAYOUT (PHONE + PC)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER & ACTION TOOLBAR
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.15rem;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .mosque-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-title p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .live-clock-box {
+      text-align: center;
+      padding: 0.45rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .live-time {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .live-dates {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-secondary);
+      padding: 0.28rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.38rem 0.65rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+
+    .theme-btn.active {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 0.48rem 0.8rem;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-accent {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-accent:hover {
+      opacity: 0.92;
+      background: var(--accent-primary);
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.58rem;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       4. CARDS, COUNTDOWN & LOCAL AUDIO PLAYER
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .milestone-stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .stage-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-pill.active,
+    .stage-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .milestone-heading {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .milestone-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+    }
+
+    .countdown-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .cd-unit {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.7rem 0.45rem;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .cd-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .milestone-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* Audio Card */
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .play-circle:hover {
+      transform: scale(1.05);
+    }
+
+    .input-field,
+    .select-field,
+    .textarea-field {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-field:focus,
+    .select-field:focus,
+    .textarea-field:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .audio-sliders {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .local-audio-box {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .local-file-name {
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    /* ==========================================================================
+       5. PRAYER TIMES & 30-MINUTE PRE-AZAN ALERT
+       ========================================================================== */
+    .prayer-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .pre-azan-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-radius: 14px;
+      padding: 0.78rem 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pre-azan-banner.visible {
+      display: flex;
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.7rem;
+    }
+
+    .prayer-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.8rem 0.65rem;
+      text-align: center;
+      transition: all 0.22s ease;
+    }
+
+    .prayer-card.next-prayer {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .prayer-card.prep-window {
+      border-color: var(--alert-border);
+      background: var(--alert-bg);
+    }
+
+    .prayer-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .prayer-card.next-prayer .prayer-name {
+      color: var(--accent-primary);
+    }
+
+    .prayer-time {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .prayer-status {
+      font-size: 0.7rem;
+      margin-top: 0.28rem;
+      color: var(--text-muted);
+    }
+
+    .prayer-card.next-prayer .prayer-status {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. CALENDAR + SELECTED DAY & MOSQUE ACTIVITIES MANAGER
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.72fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .calendar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .month-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .month-title-group h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .month-hijri-span {
+      font-size: 0.82rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-chip input {
+      accent-color: var(--accent-primary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-islamic { background: var(--tag-islamic); }
+    .dot-sg { background: var(--tag-sg); }
+    .dot-school { background: var(--tag-school); }
+    .dot-activity { background: var(--tag-activity); }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.35rem 0;
+    }
+
+    .cal-weekday.fri {
+      color: var(--accent-secondary);
+    }
+
+    .cal-cell {
+      min-height: 92px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.42rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .cal-cell:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.friday {
+      background: linear-gradient(180deg, var(--friday-tint), var(--bg-secondary));
+    }
+
+    .cal-cell.selected {
+      border: 2px solid var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .cal-cell.today-cell {
+      box-shadow: inset 0 0 0 1.5px var(--accent-secondary);
+    }
+
+    .cell-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.2rem;
+    }
+
+    .greg-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .hijri-full-label {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: right;
+      line-height: 1.15;
+    }
+
+    .cell-events {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      margin-top: 0.25rem;
+    }
+
+    .event-pill {
+      font-size: 0.65rem;
+      line-height: 1.22;
+      padding: 0.15rem 0.35rem;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .event-islamic {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--tag-islamic);
+    }
+
+    .event-sg {
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--tag-sg);
+    }
+
+    .event-school {
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--tag-school);
+    }
+
+    .event-activity {
+      background: rgba(244, 114, 182, 0.18);
+      color: var(--tag-activity);
+    }
+
+    /* Right Column: Selected Day + Add/Update Mosque Activities */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .day-detail-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.9rem;
+    }
+
+    .detail-date-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .detail-hijri-sub {
+      font-size: 0.84rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .detail-events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .detail-event-item {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent-primary);
+    }
+
+    .mini-prayer-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      background: var(--bg-card);
+      padding: 0.55rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .activity-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .activity-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .activity-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .activity-item.done {
+      opacity: 0.6;
+    }
+
+    .activity-item.done .activity-title-text {
+      text-decoration: line-through;
+    }
+
+    .activity-title-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .activity-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cat-pill {
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0.24rem 0.42rem;
+      border-radius: 7px;
+    }
+
+    .icon-action-btn:hover {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       7. MODALS (SIMPLE HELP GUIDE & FEEDBACK BOX)
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .help-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .help-step {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .help-step strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ==========================================================================
+       8. FOOTER ("Crafted by dzul art") & TOAST
+       ========================================================================== */
+    .app-footer {
+      margin-top: 2rem;
+      text-align: center;
+      padding: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .dzul-art-link {
+      color: var(--accent-primary);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .dzul-art-link:hover {
+      border-bottom-style: solid;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-primary);
+      padding: 0.72rem 1.05rem;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      font-size: 0.83rem;
+      font-weight: 600;
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. MOBILE & TABLET RESPONSIVENESS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .prayer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .prayer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .countdown-boxes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .activity-form-row {
+        grid-template-columns: 1fr;
+      }
+      .cal-cell {
+        min-height: 76px;
+        padding: 0.3rem;
+      }
+      .greg-num {
+        font-size: 0.86rem;
+      }
+      .hijri-full-label {
+        font-size: 0.56rem;
+      }
+    }
+
+    /* ==========================================================================
+       10. SINGLE-MONTH 1-PAGE PRINT / SAVE AS PDF STYLESHEET
+       ========================================================================== */
+    .print-month-summary {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt;
+      }
+
+      /* Hide everything except the active single month & its month summary */
+      .top-bar,
+      .hero-grid,
+      .prayer-section,
+      .side-stack,
+      .month-nav,
+      .filter-pills,
+      .app-footer,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      .container,
+      .workspace-grid,
+      .card {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .calendar-controls {
+        margin-bottom: 6pt !important;
+      }
+
+      .month-title-group h2 {
+        font-size: 15pt !important;
+        color: #064e3b !important;
+      }
+
+      .month-hijri-span {
+        font-size: 10pt !important;
+        color: #065f46 !important;
+      }
+
+      .calendar-grid {
+        gap: 2pt !important;
+      }
+
+      .cal-weekday {
+        font-size: 7.5pt !important;
+        padding: 2pt 0 !important;
+        color: #334155 !important;
+      }
+
+      .cal-cell {
+        min-height: 54pt !important;
+        max-height: 62pt !important;
+        padding: 3pt !important;
+        border-radius: 4pt !important;
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+      }
+
+      .cal-cell.empty {
+        border: none !important;
+      }
+
+      .greg-num {
+        font-size: 9pt !important;
+        color: #0f172a !important;
+      }
+
+      .hijri-full-label {
+        font-size: 6.2pt !important;
+        color: #475569 !important;
+      }
+
+      .event-pill {
+        font-size: 6pt !important;
+        padding: 1pt 2.5pt !important;
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+
+      .print-month-summary {
+        display: block !important;
+        margin-top: 6pt;
+        padding-top: 5pt;
+        border-top: 1px solid #cbd5e1;
+        font-size: 7.8pt;
+        color: #1e293b;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ======================================================================
+         HEADER: AL-KHAIR COMPANION, SINGAPORE CLOCK & CONTROLS
+         ====================================================================== -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <div class="mosque-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-2.5 2.2-5 4.8-5 8v8h10v-8c0-3.2-2.5-5.8-5-8z"/>
+            <path d="M4 19h16"/>
+            <path d="M12 1v2"/>
+            <path d="M9 19v-4a3 3 0 0 1 6 0v4"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Al-Khair Companion</h1>
+          <p>Warm Jemaah &amp; Mosque Activities Calendar • Singapore</p>
+        </div>
+      </div>
+
+      <div class="live-clock-box">
+        <div class="live-time tabular" id="liveClock">--:--:-- SGT</div>
+        <div class="live-dates" id="liveDateDisplay">Loading Singapore Date &amp; Hijri...</div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="theme-pills" role="group" aria-label="Color Theme">
+          <button class="theme-btn active" data-theme-val="green" onclick="setTheme('green')" title="Dark Mosque Green (Default)">
+            <span class="swatch" style="background:#10b981;"></span> Green
+          </button>
+          <button class="theme-btn" data-theme-val="blue" onclick="setTheme('blue')" title="Tranquil Blue">
+            <span class="swatch" style="background:#38bdf8;"></span> Blue
+          </button>
+          <button class="theme-btn" data-theme-val="yellow" onclick="setTheme('yellow')" title="Warm Sand / Soft Yellow">
+            <span class="swatch" style="background:#eab308;"></span> Sand
+          </button>
+          <button class="theme-btn" data-theme-val="charcoal" onclick="setTheme('charcoal')" title="Soft Night Charcoal">
+            <span class="swatch" style="background:#6b7280;"></span> Night
+          </button>
+        </div>
+
+        <button class="btn btn-accent" onclick="printCurrentMonthOnePage()" title="Print Only the Current Month on 1 Page / Save as PDF">
+          🖨️ Print Month (1 Page)
+        </button>
+        <button class="btn" onclick="openModal('helpModal')" title="Simple Guide on How to Use">
+          ❓ Help
+        </button>
+        <button class="btn" onclick="openModal('feedbackModal')" title="Share Feedback or Suggestions">
+          💬 Feedback
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         TOP SECTION: CHAINED MILESTONE COUNTDOWN + COPYRIGHT-SAFE AUDIO
+         ====================================================================== -->
+    <section class="hero-grid">
+      <!-- Chained Ramadhan -> Raya -> Next Ramadhan Countdown -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🌙 Milestone Countdown</span>
+            <span class="badge" id="milestoneStageBadge">Auto Chain</span>
+          </div>
+          <div class="milestone-stage-controls">
+            <button class="stage-pill active" data-stage="auto" onclick="setMilestonePreview('auto')">Auto</button>
+            <button class="stage-pill" data-stage="ramadhan2027" onclick="setMilestonePreview('ramadhan2027')">To Ramadhan '27</button>
+            <button class="stage-pill" data-stage="raya2027" onclick="setMilestonePreview('raya2027')">To Raya '27</button>
+            <button class="stage-pill" data-stage="ramadhan2028" onclick="setMilestonePreview('ramadhan2028')">To Ramadhan '28</button>
+          </div>
+        </div>
+
+        <div class="milestone-heading" id="milestoneHeading">Countdown to 1 Ramadhan 1448H</div>
+        <div class="milestone-sub" id="milestoneSub">Expected Monday, 8 February 2027 • Singapore</div>
+
+        <div class="countdown-boxes tabular">
+          <div class="cd-unit">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Minutes</div>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="milestone-note">
+          <span>* Hijri dates are estimated and subject to official MUIS / moon-sighting confirmation.</span>
+          <span id="milestoneChainHint" style="color: var(--accent-primary); font-weight:700;">Next: Hari Raya Aidilfitri</span>
+        </div>
+      </div>
+
+      <!-- Copyright-Safe Background Audio (No MP3s in GitHub Repo) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🎧 Tranquil Sound &amp; Local Audio</span>
+          </div>
+          <span class="badge" id="audioStatusBadge">Ready</span>
+        </div>
+
+        <div class="audio-controls-row">
+          <button class="play-circle" id="audioPlayBtn" onclick="toggleAudio()" aria-label="Play or Pause Audio">
+            ▶
+          </button>
+          <div style="flex:1;">
+            <label for="trackSelect" style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:0.22rem;">
+              Sound Mode (No MP3 Files Stored on GitHub)
+            </label>
+            <select id="trackSelect" class="select-field" onchange="changeTrack()">
+              <option value="synth-pad">Built-in: Soft Mosque Ambient Pad (Offline)</option>
+              <option value="synth-chime">Built-in: Gentle Harmonic Notes (Offline)</option>
+              <option value="local-file">My Own Local Audio File (From Phone / PC)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="audio-sliders">
+          <div class="slider-group">
+            <span>🔊 Vol</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="35" oninput="updateVolume(this.value)" />
+          </div>
+          <label class="slider-group" style="cursor:pointer;">
+            <input type="checkbox" id="chimeToggle" checked />
+            <span>🔔 30-Min Pre-Azan Chime</span>
+          </label>
+        </div>
+
+        <div class="local-audio-box">
+          <span class="local-file-name" id="localFileNameDisplay">No local audio chosen yet</span>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            📂 Pick Local Audio
+            <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" onchange="loadLocalAudioFile(event)" />
+          </label>
+        </div>
+        <audio id="htmlAudioPlayer" loop></audio>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SINGAPORE PRAYER TIMES & 30-MINUTE PRE-AZAN PREP WINDOW
+         ====================================================================== -->
+    <section class="card prayer-section">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🕌 Singapore Daily Prayer Times &amp; 30-Min Azan Prep</span>
+          <span class="badge tabular" id="nextPrayerCountdownBadge">Next: Calculating...</span>
+        </div>
+        <button class="btn btn-sm" onclick="triggerTestPreAzanAlert()" title="Preview how the 30-minute pre-Azan alert looks">
+          🔔 Test 30-Min Prep Alert
+        </button>
+      </div>
+
+      <div class="pre-azan-banner" id="preAzanBanner" role="status">
+        <div>
+          <strong style="color: var(--alert-border); font-size:0.94rem;" id="preAzanTitle">
+            ⏳ 30-Minute Pre-Azan Preparation Window
+          </strong>
+          <div style="font-size:0.82rem; color: var(--text-primary);" id="preAzanDesc">
+            Azan is within 30 minutes. Gentle reminder for mosque &amp; jemaah preparation.
+          </div>
+        </div>
+        <button class="btn btn-sm" onclick="dismissTestAlert()">Dismiss</button>
+      </div>
+
+      <div class="prayer-grid tabular" id="prayerGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN WORKSPACE: CALENDAR (STARTS DEC 2026) + DAY INSPECTOR & ACTIVITIES
+         ====================================================================== -->
+    <section class="workspace-grid">
+      <!-- Calendar Card -->
+      <div class="card">
+        <div class="calendar-controls">
+          <div class="month-title-group">
+            <h2 id="calendarMonthTitle">December 2026</h2>
+            <div class="month-hijri-span" id="calendarHijriSpan">Jamadilakhir – Rajab 1448H</div>
+          </div>
+
+          <div class="month-nav">
+            <button class="btn btn-sm" onclick="changeMonth(-1)">◀ Prev</button>
+            <select id="monthDropdown" class="select-field" style="width:auto; padding:0.32rem 0.55rem; font-size:0.78rem;" onchange="jumpToMonthByKey(this.value)">
+              <option value="2026-11">Dec 2026</option>
+              <option value="2027-0">Jan 2027</option>
+              <option value="2027-1">Feb 2027</option>
+              <option value="2027-2">Mar 2027</option>
+              <option value="2027-3">Apr 2027</option>
+              <option value="2027-4">May 2027</option>
+              <option value="2027-5">Jun 2027</option>
+              <option value="2027-6">Jul 2027</option>
+              <option value="2027-7">Aug 2027</option>
+              <option value="2027-8">Sep 2027</option>
+              <option value="2027-9">Oct 2027</option>
+              <option value="2027-10">Nov 2027</option>
+              <option value="2027-11">Dec 2027</option>
+              <option value="2028-0">Jan 2028</option>
+              <option value="2028-1">Feb 2028</option>
+            </select>
+            <button class="btn btn-sm" onclick="changeMonth(1)">Next ▶</button>
+            <button class="btn btn-sm" onclick="jumpToToday()">Today</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-pills">
+          <label class="filter-chip">
+            <input type="checkbox" id="filterIslamic" checked onchange="renderCalendar()" />
+            <span class="dot dot-islamic"></span> Islamic Dates
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" id="filterSG" checked onchange="renderCalendar()" />
+            <span class="dot dot-sg"></span> SG Public Holidays
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" id="filterSchool" checked onchange="renderCalendar()" />
+            <span class="dot dot-school"></span> MOE School Holidays
+          </label>
+          <label class="filter-chip">
+            <input type="checkbox" id="filterActivities" checked onchange="renderCalendar()" />
+            <span class="dot dot-activity"></span> Mosque Activities
+          </label>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="cal-weekday">Sun</div>
+          <div class="cal-weekday">Mon</div>
+          <div class="cal-weekday">Tue</div>
+          <div class="cal-weekday">Wed</div>
+          <div class="cal-weekday">Thu</div>
+          <div class="cal-weekday fri">Fri (Jumaat)</div>
+          <div class="cal-weekday">Sat</div>
+        </div>
+        <div class="calendar-grid" id="calendarDaysGrid" style="margin-top:0.38rem;"></div>
+
+        <!-- Single-Month Summary shown when printing 1 page -->
+        <div class="print-month-summary" id="printMonthSummary"></div>
+      </div>
+
+      <!-- Right Sidebar: Selected Day Details + Add/Update Mosque Activities -->
+      <div class="side-stack">
+        <!-- Selected Day Inspector -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Selected Day</div>
+            <span class="badge" id="selectedDayBadge">2026-12-05</span>
+          </div>
+
+          <div class="day-detail-box">
+            <div class="detail-date-title" id="detailGregDate">Saturday, 5 December 2026</div>
+            <div class="detail-hijri-sub" id="detailHijriDate">24 Jamadilakhir 1448H</div>
+            <div class="detail-events-list" id="detailEventsList"></div>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:0.35rem; font-weight:600;">
+              Singapore Prayer Times (Selected Date):
+            </div>
+            <div class="mini-prayer-row tabular" id="detailPrayerTimes"></div>
+          </div>
+        </div>
+
+        <!-- Add & Update Mosque Activities / Jemaah Reminders -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="activityFormHeading">➕ Add / Update Mosque Activity</div>
+            <span class="badge" id="activitiesCountBadge">0 Items</span>
+          </div>
+
+          <form class="activity-form" onsubmit="saveActivity(event)">
+            <input type="hidden" id="editingActivityId" value="" />
+            <input
+              type="text"
+              id="activityTitleInput"
+              class="input-field"
+              placeholder="e.g., Kuliah Maghrib, Bubur Lambuk, Jemaah Gotong-Royong..."
+              required
+            />
+            <div class="activity-form-row">
+              <input type="date" id="activityDateInput" class="input-field" required />
+              <select id="activityCategoryInput" class="select-field">
+                <option value="Kuliah / Class">Kuliah / Class</option>
+                <option value="Jemaah Programme">Jemaah Programme</option>
+                <option value="Bubur / Charity">Bubur / Charity</option>
+                <option value="Event / Prep">Event / Prep</option>
+                <option value="Reminder">Reminder</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:0.45rem;">
+              <button type="submit" class="btn btn-accent" id="saveActivityBtn" style="flex:1; justify-content:center;">
+                + Add to Calendar
+              </button>
+              <button type="button" class="btn" id="cancelEditBtn" style="display:none;" onclick="cancelEditActivity()">
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <div class="activities-list" id="activitiesList"></div>
+
+          <div class="backup-bar">
+            <button class="btn btn-sm" onclick="exportBackupJSON()">⬇ Backup (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              ⬆ Restore Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTNOTE SIGNATURE ("Crafted by dzul art")
+         ====================================================================== -->
+    <footer class="app-footer">
+      <div>
+        <strong>Al-Khair Companion</strong> • Made for calm community planning in Singapore
+      </div>
+      <div style="margin-top:0.3rem;">
+        <a href="#top" class="dzul-art-link" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+          Crafted by dzul art
+        </a>
+        <span> • Open &amp; shareable on GitHub</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       SIMPLE HELP MODAL ("How to Use")
+       ======================================================================== -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">❓ How to Use Al-Khair Companion</h3>
+        <button class="btn btn-sm" onclick="closeModal('helpModal')">✕ Close</button>
+      </div>
+      <div class="help-steps">
+        <div class="help-step">
+          <strong>1. Browse Months &amp; Full Hijri Names</strong>
+          Starts on <strong>December 2026</strong> and lets you move across 2027 and early 2028. Every date shows the full Hijri month name alongside the Gregorian day.
+        </div>
+        <div class="help-step">
+          <strong>2. Add &amp; Update Activities Auto-Shown on Calendar</strong>
+          Type an activity or reminder (like <em>Kuliah Maghrib</em> or <em>Bubur Lambuk</em>), pick a date, and tap <strong>+ Add to Calendar</strong>. It appears right inside that date box and can be edited (✏️) or checked off anytime.
+        </div>
+        <div class="help-step">
+          <strong>3. Prayer Times &amp; 30-Minute Pre-Azan Prep</strong>
+          Shows Singapore prayer times for today and any selected date, with a gentle highlight and chime option when Azan is within 30 minutes.
+        </div>
+        <div class="help-step">
+          <strong>4. Copyright-Safe Local Audio</strong>
+          No MP3 files are stored in the GitHub repository. You can play the built-in soft sound or pick an audio file directly from your own phone or PC.
+        </div>
+        <div class="help-step">
+          <strong>5. Print 1 Month to PDF &amp; Backup / Restore</strong>
+          Tap <strong>Print Month (1 Page)</strong> to print only the month you are viewing onto a single page or save as PDF. Use <strong>Backup (.json)</strong> and <strong>Restore Backup</strong> to keep a copy of your activities.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FEEDBACK MODAL (NO FACEBOOK / TELEGRAM DEPENDENCY)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="feedbackModalTitle">💬 Share Feedback or Ideas</h3>
+        <button class="btn btn-sm" onclick="closeModal('feedbackModal')">✕ Close</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+        Have a suggestion for a mosque activity, date note, or improvement? Write it below and copy it easily to share with <strong>dzul art</strong> or send via email.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:0.6rem;">
+        <input type="text" id="feedbackTopicInput" class="input-field" placeholder="Topic (e.g., Calendar date, Theme, Activity idea)" />
+        <textarea id="feedbackMessageInput" class="textarea-field" rows="4" placeholder="Write your feedback or suggestion here..."></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button class="btn btn-accent" onclick="copyFeedbackText()">📋 Copy Feedback Text</button>
+          <a class="btn" href="mailto:dzulart.feedback@example.com?subject=Al-Khair%20Companion%20Feedback" onclick="attachFeedbackToMailto(this)">
+            ✉️ Open Email Draft
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    /* ==========================================================================
+       1. STORAGE KEYS & SINGAPORE CALENDAR DATA (DEC 2026 – 2028)
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      THEME: "alkhair_companion_theme_v1",
+      ACTIVITIES: "alkhair_companion_activities_v1"
+    };
+
+    const MILESTONES = {
+      ramadhan2027: {
+        title: "Countdown to 1 Ramadhan 1448H",
+        subtitle: "Expected Monday, 8 February 2027 • Singapore",
+        targetISO: "2027-02-08T00:00:00+08:00",
+        nextHint: "Next: Hari Raya Aidilfitri 1448H"
+      },
+      raya2027: {
+        title: "Countdown to Hari Raya Aidilfitri (1 Syawal 1448H)",
+        subtitle: "Expected Wednesday, 10 March 2027 • Singapore",
+        targetISO: "2027-03-10T00:00:00+08:00",
+        nextHint: "Next: Ramadhan 1449H"
+      },
+      ramadhan2028: {
+        title: "Countdown to Next Ramadhan (1 Ramadhan 1449H)",
+        subtitle: "Expected Friday, 28 January 2028 • Singapore",
+        targetISO: "2028-01-28T00:00:00+08:00",
+        nextHint: "Continuous annual cycle active"
+      }
+    };
+
+    const FIXED_EVENTS = {
+      "2026-12-25": [{ type: "sg", label: "Christmas Day (SG Public Holiday)" }],
+      "2027-01-01": [{ type: "sg", label: "New Year's Day (SG Public Holiday)" }],
+      "2027-01-06": [{ type: "islamic", label: "Israk & Mikraj (27 Rajab 1448H est.)" }],
+      "2027-01-24": [{ type: "islamic", label: "Nisfu Sya'ban (15 Sya'ban 1448H est.)" }],
+      "2027-02-06": [{ type: "sg", label: "Chinese New Year (Day 1)" }],
+      "2027-02-07": [{ type: "sg", label: "Chinese New Year (Day 2)" }],
+      "2027-02-08": [
+        { type: "sg", label: "Chinese New Year Public Holiday (in lieu)" },
+        { type: "islamic", label: "1 Ramadhan 1448H (Awal Ramadhan est.)" }
+      ],
+      "2027-02-24": [{ type: "islamic", label: "Nuzul Al-Quran (17 Ramadhan 1448H est.)" }],
+      "2027-02-28": [{ type: "islamic", label: "Last 10 Nights of Ramadhan Begin" }],
+      "2027-03-10": [
+        { type: "sg", label: "Hari Raya Puasa (SG Public Holiday)" },
+        { type: "islamic", label: "Hari Raya Aidilfitri (1 Syawal 1448H est.)" }
+      ],
+      "2027-03-26": [{ type: "sg", label: "Good Friday (SG Public Holiday)" }],
+      "2027-05-01": [{ type: "sg", label: "Labour Day (SG Public Holiday)" }],
+      "2027-05-16": [{ type: "islamic", label: "Hari Wukuf / Arafah (9 Zulhijjah 1448H est.)" }],
+      "2027-05-17": [
+        { type: "sg", label: "Hari Raya Haji (SG Public Holiday)" },
+        { type: "islamic", label: "Hari Raya Aidiladha (10 Zulhijjah 1448H est.)" }
+      ],
+      "2027-05-20": [{ type: "sg", label: "Vesak Day (SG Public Holiday)" }],
+      "2027-06-06": [{ type: "islamic", label: "Awal Muharram 1449H (est.)" }],
+      "2027-06-15": [{ type: "islamic", label: "Hari Asyura (10 Muharram 1449H est.)" }],
+      "2027-08-09": [{ type: "sg", label: "National Day (SG Public Holiday)" }],
+      "2027-08-15": [{ type: "islamic", label: "Maulidur Rasul (12 Rabiulawal 1449H est.)" }],
+      "2027-10-29": [{ type: "sg", label: "Deepavali (SG Public Holiday)" }],
+      "2027-12-25": [{ type: "sg", label: "Christmas Day (SG Public Holiday)" }]
+    };
+
+    const SCHOOL_HOLIDAY_RANGES = [
+      { start: "2026-11-21", end: "2026-12-31", label: "MOE Year-End School Holidays" },
+      { start: "2027-03-13", end: "2027-03-21", label: "MOE March School Holidays" },
+      { start: "2027-05-29", end: "2027-06-27", label: "MOE Mid-Year School Holidays" },
+      { start: "2027-09-04", end: "2027-09-12", label: "MOE September School Holidays" },
+      { start: "2027-11-20", end: "2027-12-31", label: "MOE Year-End School Holidays" }
+    ];
+
+    /* ==========================================================================
+       2. STATE (Defaults to December 2026 & 5 December 2026)
+       ========================================================================== */
+    let currentYear = 2026;
+    let currentMonth = 11; // December 2026
+    let selectedDateStr = "2026-12-05";
+    let milestonePreviewMode = "auto";
+    let testAlertActive = false;
+    let lastChimedPrayerKey = "";
+
+    /* ==========================================================================
+       3. FULL HIJRI MONTH NAMES (NO 3-LETTER ABBREVIATIONS)
+       ========================================================================== */
+    const HIJRI_FULL_MONTHS = [
+      "Muharram",
+      "Safar",
+      "Rabiulawal",
+      "Rabiulakhir",
+      "Jamadilawal",
+      "Jamadilakhir",
+      "Rajab",
+      "Sya'ban",
+      "Ramadhan",
+      "Syawal",
+      "Zulkaedah",
+      "Zulhijjah"
+    ];
+
+    function getHijriDate(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "numeric",
+          year: "numeric"
+        }).formatToParts(dateObj);
+
+        const day = parseInt(parts.find(p => p.type === "day").value, 10);
+        const month = parseInt(parts.find(p => p.type === "month").value, 10);
+        const year = parseInt(parts.find(p => p.type === "year").value, 10);
+
+        if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+          return {
+            day,
+            monthIndex: month - 1,
+            monthName: HIJRI_FULL_MONTHS[month - 1] || "Hijri",
+            year
+          };
+        }
+      } catch (e) {
+        // Fallback tabular conversion
+      }
+
+      const jd = Math.floor(dateObj.getTime() / 86400000) + 2440588;
+      let l = jd - 1948440 + 10632;
+      const n = Math.floor((l - 1) / 10631);
+      l = l - 10631 * n + 354;
+      const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) +
+                (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+      l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) -
+          (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+      const month = Math.floor((24 * l) / 709);
+      const day = l - Math.floor((709 * month) / 24);
+      const year = 30 * n + j - 30;
+
+      return {
+        day,
+        monthIndex: month - 1,
+        monthName: HIJRI_FULL_MONTHS[month - 1] || "Muharram",
+        year
+      };
+    }
+
+    /* ==========================================================================
+       4. SINGAPORE PRAYER TIMES (PROPER 24-HOUR FORMATTING, NO PM BUG)
+       ========================================================================== */
+    function calculateSingaporePrayers(dateObj) {
+      const lat = 1.3521;
+      const lng = 103.8198;
+      const tz = 8;
+
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth() + 1;
+      const day = dateObj.getDate();
+
+      let y = year;
+      let m = month;
+      if (m <= 2) {
+        y -= 1;
+        m += 12;
+      }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+
+      const d = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * d);
+      const q = fixAngle(280.459 + 0.98564736 * d);
+      const L = fixAngle(q + 1.915 * sinDeg(g) + 0.020 * sinDeg(2 * g));
+      const e = 23.439 - 0.00000036 * d;
+
+      const RA = atan2Deg(cosDeg(e) * sinDeg(L), cosDeg(L)) / 15;
+      const decl = asinDeg(sinDeg(e) * sinDeg(L));
+      const eqTime = q / 15 - fixHour(RA);
+      const transit = 12 + tz - lng / 15 - eqTime;
+
+      const sunAngleTime = (angle, isMorning) => {
+        const term = (sinDeg(angle) - sinDeg(lat) * sinDeg(decl)) / (cosDeg(lat) * cosDeg(decl));
+        const clamped = Math.max(-1, Math.min(1, term));
+        const hourAngle = acosDeg(clamped) / 15;
+        return transit + (isMorning ? -hourAngle : hourAngle);
+      };
+
+      // Shafi'i Asr shadow factor = 1 -> afternoon (~16:20–16:40 SGT)
+      const asrAngle = acotDeg(1 + tanDeg(Math.abs(lat - decl)));
+
+      const fajrH = sunAngleTime(-20.0, true) + 2 / 60;
+      const syurukH = sunAngleTime(-0.833, true) - 1 / 60;
+      const dhuhrH = transit + 3 / 60;
+      const asrH = sunAngleTime(asrAngle, false) + 2 / 60;
+      const maghribH = sunAngleTime(-0.833, false) + 2 / 60;
+      const ishaH = sunAngleTime(-18.0, false) + 2 / 60;
+
+      return [
+        { key: "Fajr", name: "Fajr (Subuh)", hours: fajrH, isAzan: true },
+        { key: "Syuruk", name: "Syuruk", hours: syurukH, isAzan: false },
+        { key: "Dhuhr", name: "Dhuhr (Zohor)", hours: dhuhrH, isAzan: true },
+        { key: "Asr", name: "Asr (Asar)", hours: asrH, isAzan: true },
+        { key: "Maghrib", name: "Maghrib", hours: maghribH, isAzan: true },
+        { key: "Isha", name: "Isha (Isyak)", hours: ishaH, isAzan: true }
+      ].map(p => {
+        const totalMinutes = Math.round(fixHour(p.hours) * 60) % 1440;
+        const hh = Math.floor(totalMinutes / 60);
+        const mm = totalMinutes % 60;
+        return {
+          ...p,
+          timeStr: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`,
+          totalMinutes
+        };
+      });
+    }
+
+    function sinDeg(d) { return Math.sin((d * Math.PI) / 180); }
+    function cosDeg(d) { return Math.cos((d * Math.PI) / 180); }
+    function tanDeg(d) { return Math.tan((d * Math.PI) / 180); }
+    function asinDeg(x) { return (Math.asin(x) * 180) / Math.PI; }
+    function acosDeg(x) { return (Math.acos(x) * 180) / Math.PI; }
+    function atan2Deg(y, x) { return (Math.atan2(y, x) * 180) / Math.PI; }
+    function acotDeg(x) { return (Math.atan(1 / x) * 180) / Math.PI; }
+    function fixAngle(a) { return a - 360 * Math.floor(a / 360); }
+    function fixHour(a) { return a - 24 * Math.floor(a / 24); }
+
+    /* ==========================================================================
+       5. LIVE CLOCK, CHAINED MILESTONE COUNTDOWN & 30-MIN AZAN PREP ALERT
+       ========================================================================== */
+    function getSingaporeNow() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utcMs + 8 * 3600000);
+    }
+
+    function updateLiveDashboard() {
+      const sgtNow = getSingaporeNow();
+
+      const hh = String(sgtNow.getHours()).padStart(2, "0");
+      const mm = String(sgtNow.getMinutes()).padStart(2, "0");
+      const ss = String(sgtNow.getSeconds()).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${hh}:${mm}:${ss} SGT`;
+
+      const gregText = sgtNow.toLocaleDateString("en-SG", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      const hijriNow = getHijriDate(sgtNow);
+      document.getElementById("liveDateDisplay").textContent =
+        `${gregText} • ${hijriNow.day} ${hijriNow.monthName} ${hijriNow.year}H`;
+
+      updateMilestoneCountdown(sgtNow);
+      updatePrayerStatus(sgtNow);
+    }
+
+    function updateMilestoneCountdown(sgtNow) {
+      let activeKey = milestonePreviewMode;
+      if (activeKey === "auto") {
+        const ram27 = new Date(MILESTONES.ramadhan2027.targetISO);
+        const raya27 = new Date(MILESTONES.raya2027.targetISO);
+        if (sgtNow < ram27) {
+          activeKey = "ramadhan2027";
+        } else if (sgtNow < raya27) {
+          activeKey = "raya2027";
+        } else {
+          activeKey = "ramadhan2028";
+        }
+      }
+
+      const m = MILESTONES[activeKey];
+      const target = new Date(m.targetISO);
+      const diffMs = Math.max(0, target.getTime() - sgtNow.getTime());
+      const totalSecs = Math.floor(diffMs / 1000);
+
+      document.getElementById("milestoneHeading").textContent = m.title;
+      document.getElementById("milestoneSub").textContent = m.subtitle;
+      document.getElementById("milestoneChainHint").textContent = m.nextHint;
+      document.getElementById("milestoneStageBadge").textContent =
+        milestonePreviewMode === "auto" ? "Auto Chain" : "Preview";
+
+      document.getElementById("cdDays").textContent = String(Math.floor(totalSecs / 86400)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(totalSecs % 60).padStart(2, "0");
+    }
+
+    function setMilestonePreview(mode) {
+      milestonePreviewMode = mode;
+      document.querySelectorAll(".stage-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stage === mode);
+      });
+      updateLiveDashboard();
+    }
+
+    function updatePrayerStatus(sgtNow) {
+      const prayers = calculateSingaporePrayers(sgtNow);
+      const nowSecs = sgtNow.getHours() * 3600 + sgtNow.getMinutes() * 60 + sgtNow.getSeconds();
+
+      let nextPrayer = null;
+      let secsRemaining = 0;
+
+      for (const p of prayers) {
+        const pSecs = p.totalMinutes * 60;
+        if (pSecs > nowSecs) {
+          nextPrayer = p;
+          secsRemaining = pSecs - nowSecs;
+          break;
+        }
+      }
+
+      if (!nextPrayer) {
+        const tomorrowPrayers = calculateSingaporePrayers(new Date(sgtNow.getTime() + 86400000));
+        nextPrayer = tomorrowPrayers[0];
+        secsRemaining = (86400 - nowSecs) + nextPrayer.totalMinutes * 60;
+      }
+
+      const remH = Math.floor(secsRemaining / 3600);
+      const remM = Math.floor((secsRemaining % 3600) / 60);
+      const remS = secsRemaining % 60;
+
+      document.getElementById("nextPrayerCountdownBadge").textContent =
+        `Next: ${nextPrayer.name} in ${remH}h ${String(remM).padStart(2, "0")}m ${String(remS).padStart(2, "0")}s`;
+
+      const isWithin30Min = (nextPrayer.isAzan && secsRemaining <= 1800) || testAlertActive;
+      const banner = document.getElementById("preAzanBanner");
+
+      if (isWithin30Min) {
+        banner.classList.add("visible");
+        if (!testAlertActive) {
+          document.getElementById("preAzanTitle").textContent =
+            `⏳ 30-Minute Pre-Azan Prep Window: ${nextPrayer.name} (${nextPrayer.timeStr})`;
+          document.getElementById("preAzanDesc").textContent =
+            `${remM} min ${remS} sec until Azan. Time to get ready peacefully.`;
+
+          const chimeId = `${sgtNow.toDateString()}-${nextPrayer.key}`;
+          if (lastChimedPrayerKey !== chimeId) {
+            lastChimedPrayerKey = chimeId;
+            if (document.getElementById("chimeToggle").checked) {
+              playGentleChime();
+            }
+          }
+        }
+      } else {
+        banner.classList.remove("visible");
+      }
+
+      document.getElementById("prayerGrid").innerHTML = prayers
+        .map(p => {
+          const isNext = p.key === nextPrayer.key && secsRemaining < 86400;
+          const isPrep = isNext && isWithin30Min;
+          let status = p.isAzan ? "Azan Time" : "Sunrise";
+          if (isPrep) status = "🔔 30-Min Prep!";
+          else if (isNext) status = `In ${remH}h ${remM}m`;
+
+          return `
+            <div class="prayer-card ${isNext ? "next-prayer" : ""} ${isPrep ? "prep-window" : ""}">
+              <div class="prayer-name">${p.name}</div>
+              <div class="prayer-time">${p.timeStr}</div>
+              <div class="prayer-status">${status}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function triggerTestPreAzanAlert() {
+      testAlertActive = true;
+      document.getElementById("preAzanTitle").textContent =
+        "⏳ Preview: 30-Minute Pre-Azan Preparation Window";
+      document.getElementById("preAzanDesc").textContent =
+        "This calm reminder appears automatically 30 minutes before Azan.";
+      document.getElementById("preAzanBanner").classList.add("visible");
+      if (document.getElementById("chimeToggle").checked) {
+        playGentleChime();
+      }
+      showToast("30-Minute Pre-Azan Prep Alert previewed");
+    }
+
+    function dismissTestAlert() {
+      testAlertActive = false;
+      document.getElementById("preAzanBanner").classList.remove("visible");
+    }
+
+    /* ==========================================================================
+       6. COPYRIGHT-SAFE AUDIO (WEB AUDIO SYNTH + USER'S LOCAL FILE ONLY)
+       ========================================================================== */
+    let audioCtx = null;
+    let masterGain = null;
+    let ambientTimer = null;
+    let isPlayingAudio = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = (document.getElementById("volumeSlider").value / 100) * 0.24;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playGentleChime() {
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        [293.66, 440.0].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.42);
+          g.gain.setValueAtTime(0.001, now + idx * 0.42);
+          g.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.42 + 0.07);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.42 + 2.2);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now + idx * 0.42);
+          osc.stop(now + idx * 0.42 + 2.3);
+        });
+      } catch (e) {}
+    }
+
+    function startAmbientSynth(mode) {
+      ensureAudio();
+      stopAmbientSynth();
+
+      const patterns =
+        mode === "synth-pad"
+          ? [
+              [146.83, 220.0, 293.66],
+              [155.56, 220.0, 311.13],
+              [146.83, 185.0, 220.0]
+            ]
+          : [
+              [293.66], [311.13], [369.99], [440.0], [369.99], [311.13]
+            ];
+
+      let idx = 0;
+      const playStep = () => {
+        if (!isPlayingAudio) return;
+        const notes = patterns[idx % patterns.length];
+        const now = audioCtx.currentTime;
+        notes.forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = mode === "synth-pad" ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          const dur = mode === "synth-pad" ? 4.5 : 2.0;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.15, now + (mode === "synth-pad" ? 1.3 : 0.1));
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.1);
+        });
+        idx++;
+      };
+
+      playStep();
+      ambientTimer = setInterval(playStep, mode === "synth-pad" ? 4300 : 1750);
+    }
+
+    function stopAmbientSynth() {
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+    }
+
+    function toggleAudio() {
+      const mode = document.getElementById("trackSelect").value;
+      const player = document.getElementById("htmlAudioPlayer");
+      const btn = document.getElementById("audioPlayBtn");
+      const badge = document.getElementById("audioStatusBadge");
+
+      if (!isPlayingAudio) {
+        if (mode === "local-file" && !player.src) {
+          showToast("Tap 'Pick Local Audio' to choose a file from your device");
+          return;
+        }
+        isPlayingAudio = true;
+        btn.textContent = "⏸";
+        badge.textContent = "Playing";
+        if (mode === "local-file") {
+          player.volume = document.getElementById("volumeSlider").value / 100;
+          player.play();
+        } else {
+          player.pause();
+          startAmbientSynth(mode);
+        }
+      } else {
+        isPlayingAudio = false;
+        btn.textContent = "▶";
+        badge.textContent = "Paused";
+        stopAmbientSynth();
+        player.pause();
+      }
+    }
+
+    function changeTrack() {
+      if (isPlayingAudio) {
+        stopAmbientSynth();
+        document.getElementById("htmlAudioPlayer").pause();
+        isPlayingAudio = false;
+        toggleAudio();
+      }
+    }
+
+    function updateVolume(val) {
+      const v = val / 100;
+      if (masterGain) masterGain.gain.value = v * 0.24;
+      document.getElementById("htmlAudioPlayer").volume = v;
+    }
+
+    function loadLocalAudioFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const player = document.getElementById("htmlAudioPlayer");
+      player.src = url;
+      document.getElementById("localFileNameDisplay").textContent = file.name;
+      document.getElementById("trackSelect").value = "local-file";
+      showToast(`Selected local file: ${file.name}`);
+      if (isPlayingAudio) {
+        stopAmbientSynth();
+        player.play();
+      }
+    }
+
+    /* ==========================================================================
+       7. MOSQUE ACTIVITIES & REMINDERS (ADD, EDIT, DELETE, AUTO-DISPLAY)
+       ========================================================================== */
+    function getActivities() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ACTIVITIES);
+        if (!raw) {
+          const defaults = [
+            {
+              id: "act-1",
+              title: "Kuliah Maghrib & Jemaah Sharing",
+              date: "2026-12-05",
+              category: "Kuliah / Class",
+              done: false
+            },
+            {
+              id: "act-2",
+              title: "Year-End Youth & Family Khatam Gathering",
+              date: "2026-12-20",
+              category: "Jemaah Programme",
+              done: false
+            },
+            {
+              id: "act-3",
+              title: "Bubur Lambuk & Ramadhan 1448H Prep",
+              date: "2027-02-08",
+              category: "Bubur / Charity",
+              done: false
+            }
+          ];
+          localStorage.setItem(STORAGE_KEYS.ACTIVITIES, JSON.stringify(defaults));
+          return defaults;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveActivitiesList(list) {
+      localStorage.setItem(STORAGE_KEYS.ACTIVITIES, JSON.stringify(list));
+      renderActivitiesList();
+      renderCalendar();
+      selectDate(selectedDateStr, false);
+    }
+
+    function saveActivity(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById("activityTitleInput");
+      const dateInput = document.getElementById("activityDateInput");
+      const catInput = document.getElementById("activityCategoryInput");
+      const editIdInput = document.getElementById("editingActivityId");
+
+      const title = titleInput.value.trim();
+      const date = dateInput.value;
+      const category = catInput.value;
+      if (!title || !date) return;
+
+      const list = getActivities();
+      const existingId = editIdInput.value;
+
+      if (existingId) {
+        const updated = list.map(item =>
+          item.id === existingId ? { ...item, title, date, category } : item
+        );
+        saveActivitiesList(updated);
+        showToast("Activity updated on calendar");
+      } else {
+        list.unshift({
+          id: "act-" + Date.now(),
+          title,
+          date,
+          category,
+          done: false
+        });
+        saveActivitiesList(list);
+        showToast("Added & displayed on calendar");
+      }
+
+      // Jump calendar view to the activity's month so user immediately sees it
+      const [yStr, mStr] = date.split("-");
+      currentYear = parseInt(yStr, 10);
+      currentMonth = parseInt(mStr, 10) - 1;
+      selectedDateStr = date;
+      cancelEditActivity();
+      renderCalendar();
+      selectDate(date, false);
+    }
+
+    function startEditActivity(id) {
+      const item = getActivities().find(a => a.id === id);
+      if (!item) return;
+      document.getElementById("editingActivityId").value = item.id;
+      document.getElementById("activityTitleInput").value = item.title;
+      document.getElementById("activityDateInput").value = item.date;
+      document.getElementById("activityCategoryInput").value = item.category;
+      document.getElementById("activityFormHeading").textContent = "✏️ Update Mosque Activity";
+      document.getElementById("saveActivityBtn").textContent = "💾 Update Activity";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      document.getElementById("activityTitleInput").focus();
+    }
+
+    function cancelEditActivity() {
+      document.getElementById("editingActivityId").value = "";
+      document.getElementById("activityTitleInput").value = "";
+      document.getElementById("activityDateInput").value = selectedDateStr;
+      document.getElementById("activityFormHeading").textContent = "➕ Add / Update Mosque Activity";
+      document.getElementById("saveActivityBtn").textContent = "+ Add to Calendar";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function toggleActivityDone(id) {
+      const list = getActivities().map(a => (a.id === id ? { ...a, done: !a.done } : a));
+      saveActivitiesList(list);
+    }
+
+    function deleteActivity(id) {
+      const list = getActivities().filter(a => a.id !== id);
+      saveActivitiesList(list);
+      showToast("Activity removed");
+    }
+
+    function renderActivitiesList() {
+      const list = getActivities();
+      document.getElementById("activitiesCountBadge").textContent = `${list.length} Items`;
+      const container = document.getElementById("activitiesList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:0.9rem;">
+          No mosque activities or reminders added yet.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          a => `
+          <div class="activity-item ${a.done ? "done" : ""}">
+            <div style="display:flex; align-items:flex-start; gap:0.5rem; flex:1;">
+              <input type="checkbox" ${a.done ? "checked" : ""} style="margin-top:0.25rem; accent-color:var(--accent-primary); cursor:pointer;" onchange="toggleActivityDone('${a.id}')" />
+              <div>
+                <div class="activity-title-text">${escapeHTML(a.title)}</div>
+                <div class="activity-meta">
+                  <span class="cat-pill">${escapeHTML(a.category)}</span>
+                  <span>📅 ${escapeHTML(a.date)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-action-btn" onclick="startEditActivity('${a.id}')" title="Edit Activity">✏️</button>
+              <button class="icon-action-btn" onclick="deleteActivity('${a.id}')" title="Delete Activity">🗑️</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /* ==========================================================================
+       8. CALENDAR RENDERING (FULL HIJRI MONTH NAMES + AUTO-DISPLAYED ACTIVITIES)
+       ========================================================================== */
+    function formatISO(year, monthIdx, day) {
+      return `${year}-${String(monthIdx + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function getAllEventsForDate(isoStr, includeUserActivities = true) {
+      const events = [];
+      if (FIXED_EVENTS[isoStr]) {
+        events.push(...FIXED_EVENTS[isoStr]);
+      }
+      for (const r of SCHOOL_HOLIDAY_RANGES) {
+        if (isoStr >= r.start && isoStr <= r.end) {
+          events.push({ type: "school", label: r.label });
+          break;
+        }
+      }
+      if (includeUserActivities) {
+        const userActs = getActivities().filter(a => a.date === isoStr);
+        userActs.forEach(a => {
+          events.push({
+            type: "activity",
+            label: `${a.title} (${a.category})`,
+            shortLabel: a.title
+          });
+        });
+      }
+      return events;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendarDaysGrid");
+      const titleEl = document.getElementById("calendarMonthTitle");
+      const hijriSpanEl = document.getElementById("calendarHijriSpan");
+      const dropdown = document.getElementById("monthDropdown");
+
+      const monthKey = `${currentYear}-${currentMonth}`;
+      if ([...dropdown.options].some(o => o.value === monthKey)) {
+        dropdown.value = monthKey;
+      }
+
+      const showIslamic = document.getElementById("filterIslamic").checked;
+      const showSG = document.getElementById("filterSG").checked;
+      const showSchool = document.getElementById("filterSchool").checked;
+      const showActivities = document.getElementById("filterActivities").checked;
+
+      const firstObj = new Date(currentYear, currentMonth, 1, 12, 0, 0);
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const lastObj = new Date(currentYear, currentMonth, daysInMonth, 12, 0, 0);
+      const startWeekday = firstObj.getDay();
+
+      const hFirst = getHijriDate(firstObj);
+      const hLast = getHijriDate(lastObj);
+
+      titleEl.textContent = firstObj.toLocaleDateString("en-SG", {
+        month: "long",
+        year: "numeric"
+      });
+
+      hijriSpanEl.textContent =
+        hFirst.monthName === hLast.monthName
+          ? `${hFirst.monthName} ${hFirst.year}H`
+          : `${hFirst.monthName} – ${hLast.monthName} ${hLast.year}H`;
+
+      const sgtNow = getSingaporeNow();
+      const todayISO = formatISO(sgtNow.getFullYear(), sgtNow.getMonth(), sgtNow.getDate());
+
+      let cellsHTML = "";
+      const monthPrintNotes = [];
+
+      for (let i = 0; i < startWeekday; i++) {
+        cellsHTML += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(currentYear, currentMonth, day, 12, 0, 0);
+        const isoStr = formatISO(currentYear, currentMonth, day);
+        const hijri = getHijriDate(dObj);
+        const isFri = dObj.getDay() === 5;
+        const isSelected = isoStr === selectedDateStr;
+        const isToday = isoStr === todayISO;
+
+        const filteredEvents = getAllEventsForDate(isoStr, true).filter(ev => {
+          if (ev.type === "islamic" && !showIslamic) return false;
+          if (ev.type === "sg" && !showSG) return false;
+          if (ev.type === "school" && !showSchool) return false;
+          if (ev.type === "activity" && !showActivities) return false;
+          return true;
+        });
+
+        filteredEvents.forEach(ev => {
+          monthPrintNotes.push(`<strong>${day} ${firstObj.toLocaleDateString("en-SG", { month: "short" })}:</strong> ${escapeHTML(ev.label)}`);
+        });
+
+        const pillsHTML = filteredEvents
+          .slice(0, 3)
+          .map(ev => {
+            const cls = `event-${ev.type}`;
+            const text =
+              ev.type === "school"
+                ? "MOE School Hol"
+                : ev.shortLabel || ev.label.replace(/\s*\(.*?\)/g, "");
+            return `<div class="event-pill ${cls}" title="${escapeHTML(ev.label)}">${escapeHTML(text)}</div>`;
+          })
+          .join("");
+
+        // Full Hijri month name displayed clearly (never 3-letter abbreviation)
+        const hijriFullText = `${hijri.day} ${hijri.monthName}`;
+
+        cellsHTML += `
+          <div class="cal-cell ${isFri ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today-cell" : ""}"
+               onclick="selectDate('${isoStr}', true)">
+            <div class="cell-top">
+              <span class="greg-num tabular">${day}</span>
+              <span class="hijri-full-label">${hijriFullText}</span>
+            </div>
+            <div class="cell-events">${pillsHTML}</div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = cellsHTML;
+
+      // Populate 1-page print summary for this month only
+      document.getElementById("printMonthSummary").innerHTML =
+        monthPrintNotes.length > 0
+          ? `<div><strong>${titleEl.textContent} Notes &amp; Holidays:</strong> ${monthPrintNotes.join(" • ")}</div>`
+          : `<div><strong>${titleEl.textContent}</strong> — Printed from Al-Khair Companion</div>`;
+    }
+
+    function changeMonth(delta) {
+      const d = new Date(currentYear, currentMonth + delta, 1);
+      // Keep within Dec 2026 to Feb 2028 range smoothly
+      const minDate = new Date(2026, 11, 1);
+      const maxDate = new Date(2028, 1, 1);
+      if (d < minDate) {
+        showToast("Earliest month in view is December 2026");
+        return;
+      }
+      if (d > maxDate) {
+        showToast("Latest month in view is February 2028");
+        return;
+      }
+      currentYear = d.getFullYear();
+      currentMonth = d.getMonth();
+      renderCalendar();
+    }
+
+    function jumpToMonthByKey(val) {
+      const [y, m] = val.split("-").map(Number);
+      currentYear = y;
+      currentMonth = m;
+      renderCalendar();
+    }
+
+    function jumpToToday() {
+      const now = getSingaporeNow();
+      const iso = formatISO(now.getFullYear(), now.getMonth(), now.getDate());
+      const minDate = new Date(2026, 11, 1);
+      const maxDate = new Date(2028, 1, 28);
+      if (now >= minDate && now <= maxDate) {
+        currentYear = now.getFullYear();
+        currentMonth = now.getMonth();
+        selectDate(iso, true);
+      } else {
+        currentYear = 2026;
+        currentMonth = 11;
+        selectDate("2026-12-05", true);
+        showToast("Centered on 5 December 2026");
+      }
+      renderCalendar();
+    }
+
+    function selectDate(isoStr, syncFormDate = true) {
+      selectedDateStr = isoStr;
+      if (syncFormDate && !document.getElementById("editingActivityId").value) {
+        document.getElementById("activityDateInput").value = isoStr;
+      }
+
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dObj = new Date(y, m - 1, d, 12, 0, 0);
+      const hijri = getHijriDate(dObj);
+
+      document.getElementById("detailGregDate").textContent = dObj.toLocaleDateString("en-SG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("detailHijriDate").textContent =
+        `${hijri.day} ${hijri.monthName} ${hijri.year}H`;
+      document.getElementById("selectedDayBadge").textContent =
+        dObj.getDay() === 5 ? "Jumaat" : isoStr;
+
+      const events = getAllEventsForDate(isoStr, true);
+      const listEl = document.getElementById("detailEventsList");
+      if (events.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">No special events or activities listed on this date.</div>`;
+      } else {
+        listEl.innerHTML = events
+          .map(ev => `<div class="detail-event-item">${escapeHTML(ev.label)}</div>`)
+          .join("");
+      }
+
+      const prayers = calculateSingaporePrayers(dObj);
+      document.getElementById("detailPrayerTimes").innerHTML = prayers
+        .map(p => `<div><strong>${p.key}:</strong> ${p.timeStr}</div>`)
+        .join("");
+
+      renderCalendar();
+    }
+
+    /* ==========================================================================
+       9. SINGLE-MONTH 1-PAGE PRINT, BACKUP/RESTORE, MODALS & THEME
+       ========================================================================== */
+    function printCurrentMonthOnePage() {
+      renderCalendar();
+      window.print();
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: "Al-Khair Companion",
+        exportedAt: new Date().toISOString(),
+        theme: document.documentElement.getAttribute("data-theme"),
+        activities: getActivities()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "al-khair-companion-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup file (.json) downloaded");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.activities;
+          if (Array.isArray(list)) {
+            saveActivitiesList(list);
+            if (parsed.theme) setTheme(parsed.theme);
+            showToast(`Restored ${list.length} activities`);
+          } else {
+            showToast("Backup file format not recognized");
+          }
+        } catch (err) {
+          showToast("Could not restore backup file");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function formatFeedbackText() {
+      const topic = document.getElementById("feedbackTopicInput").value.trim() || "General";
+      const msg = document.getElementById("feedbackMessageInput").value.trim();
+      return `Al-Khair Companion Feedback\nTopic: ${topic}\nMessage: ${msg || "(No message entered)"}`;
+    }
+
+    function copyFeedbackText() {
+      const text = formatFeedbackText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Feedback copied to clipboard")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Feedback copied to clipboard");
+    }
+
+    function attachFeedbackToMailto(linkEl) {
+      const topic = encodeURIComponent(document.getElementById("feedbackTopicInput").value.trim() || "Al-Khair Companion Feedback");
+      const body = encodeURIComponent(document.getElementById("feedbackMessageInput").value.trim());
+      linkEl.href = `mailto:dzulart.feedback@example.com?subject=${topic}&body=${body}`;
+    }
+
+    function setTheme(themeName) {
+      document.documentElement.setAttribute("data-theme", themeName);
+      localStorage.setItem(STORAGE_KEYS.THEME, themeName);
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeVal === themeName);
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Close modal when clicking outside card
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    /* ==========================================================================
+       10. STARTUP
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "green";
+      setTheme(savedTheme);
+
+      renderActivitiesList();
+      selectDate("2026-12-05", true);
+
+      updateLiveDashboard();
+      setInterval(updateLiveDashboard, 1000);
+    });
+  </script>
+</body>
+</html>
