@@ -18,8 +18,7 @@
       --accent-primary: #e8c266; --accent-primary-text: #14211b; --accent-secondary: #56c596;
       --friday-tint: rgba(86, 197, 150, 0.12); --alert-bg: rgba(232, 194, 102, 0.16);
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
-      --danger-color: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-color: #ef4444; --danger-bg: rgba(239, 68, 68, 0.15);
     }
     [data-theme="blue"] {
       --bg-primary: #0c1726; --bg-secondary: #122238; --bg-card: #172b46; --bg-card-hover: #1e3657;
@@ -28,8 +27,7 @@
       --accent-primary: #7dd3fc; --accent-primary-text: #0b192c; --accent-secondary: #38bdf8;
       --friday-tint: rgba(56, 189, 248, 0.12); --alert-bg: rgba(125, 211, 252, 0.15);
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.3);
-      --danger-color: #f87171;
-      --danger-bg: rgba(248, 113, 113, 0.15);
+      --danger-color: #f87171; --danger-bg: rgba(248, 113, 113, 0.15);
     }
     [data-theme="yellow"] {
       --bg-primary: #f6efd9; --bg-secondary: #ede2c2; --bg-card: #fbf6e8; --bg-card-hover: #f3ead0;
@@ -38,8 +36,7 @@
       --accent-primary: #b4690e; --accent-primary-text: #fffdf7; --accent-secondary: #2f7d4d;
       --friday-tint: rgba(47, 125, 77, 0.1); --alert-bg: rgba(180, 105, 14, 0.14);
       --shadow-card: 0 8px 22px rgba(74, 54, 18, 0.1);
-      --danger-color: #b91c1c;
-      --danger-bg: rgba(185, 28, 28, 0.1);
+      --danger-color: #b91c1c; --danger-bg: rgba(185, 28, 28, 0.1);
     }
     [data-theme="charcoal"] {
       --bg-primary: #121417; --bg-secondary: #191c21; --bg-card: #20242b; --bg-card-hover: #282d36;
@@ -48,8 +45,7 @@
       --accent-primary: #e8c266; --accent-primary-text: #181a1f; --accent-secondary: #6ee7b7;
       --friday-tint: rgba(110, 231, 183, 0.1); --alert-bg: rgba(232, 194, 102, 0.15);
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --danger-color: #f87171;
-      --danger-bg: rgba(248, 113, 113, 0.15);
+      --danger-color: #f87171; --danger-bg: rgba(248, 113, 113, 0.15);
     }
 
     /* ==========================================================================
@@ -102,9 +98,7 @@
       border-radius: 999px; font-size: 0.74rem; font-weight: 600;
       background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary);
     }
-    .pill-cancelled {
-      background: var(--danger-bg); color: var(--danger-color); border-color: var(--danger-color);
-    }
+    .pill-cancelled { background: var(--danger-bg); color: var(--danger-color); border-color: var(--danger-color); }
 
     /* ==========================================================================
        4. HEADER
@@ -163,7 +157,7 @@
     .dot-sg { width: 8px; height: 8px; border-radius: 999px; background: #fbbf24; }
     .dot-moe { width: 8px; height: 8px; border-radius: 999px; background: #60a5fa; }
 
-    .weekdays-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-bottom: 0.35rem; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .weekdays-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-bottom: 0.35rem; text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
     .weekdays-row .fri-col { color: var(--accent-secondary); }
     .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
 
@@ -177,9 +171,12 @@
     .day-cell:not(.empty):hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .day-cell.friday { background: linear-gradient(180deg, var(--friday-tint), var(--bg-secondary)); }
     .day-cell.selected { border: 2px solid var(--accent-primary); background: var(--bg-card); }
-    .day-cell.today { box-shadow: inset 0 0 0 1.5px var(--accent-secondary); }
     
-    .greg-num { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    /* UPDATED: Today is bold instead of Friday */
+    .greg-num { font-size: 1.05rem; font-weight: 500; line-height: 1.2; color: var(--text-primary); }
+    .today-bold .greg-num { font-weight: 800; color: var(--accent-secondary); }
+    .today-bold { box-shadow: inset 0 0 0 1.5px var(--accent-secondary); }
+    
     .hijri-tag { font-size: 0.65rem; color: var(--text-muted); line-height: 1.1; }
 
     @media (max-width: 600px) {
@@ -355,19 +352,30 @@
         </div>
 
         <!-- Mosque Activities & Reminders -->
-        <div class="card">
+        <div class="card" id="activityFormCard">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
-            <strong style="font-size:0.95rem;">🕌 Mosque Activities</strong>
+            <strong style="font-size:0.95rem;">🕌 Manage Activities</strong>
             <span class="pill" id="activityCountPill">0 Items</span>
           </div>
 
+          <!-- List of Activities -->
           <div id="activitiesListContainer" style="display:flex; flex-direction:column; gap:0.5rem; max-height:250px; overflow-y:auto; margin-bottom:0.8rem;"></div>
 
+          <!-- Form -->
           <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:12px; padding:0.75rem;">
             <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.5rem; color:var(--accent-primary);" id="formTitle">+ Add New Activity</div>
             <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              
               <input type="text" id="activityTitleInput" class="input-field" placeholder="Title (e.g. Kuliah Maghrib)" />
               
+              <!-- New Fields: Time & Venue & Host -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+                <input type="time" id="activityTimeInput" class="input-field" title="Start Time" />
+                <input type="text" id="activityHostInput" class="input-field" placeholder="Host/Speaker (e.g. Ustaz Ali)" />
+              </div>
+              
+              <input type="text" id="activityVenueInput" class="input-field" placeholder="Venue (e.g. Main Prayer Hall, MPH, Classroom 2)" />
+
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
                 <input type="date" id="activityDateInput" class="input-field" />
                 <select id="activityCategoryInput" class="select-field">
@@ -379,7 +387,6 @@
                 </select>
               </div>
 
-              <!-- NEW: Status Dropdown -->
               <select id="activityStatusInput" class="select-field">
                 <option value="Active">Status: Active / On Schedule</option>
                 <option value="Cancelled">Status: Cancelled</option>
@@ -408,8 +415,8 @@
         <button class="btn btn-sm" onclick="closeModal('helpModal')">✕ Close</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.65rem; font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">1. Browse Dates</strong><br />Tap any date box to see events and Hijri dates on the right panel.</div>
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">2. Add Activities</strong><br />Use the form below the activities list to add an event. You can also mark an event as "Cancelled" if it doesn't proceed.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">1. Browse Dates</strong><br />Tap any date box to see events and details on the right panel.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">2. Add & Edit Activities</strong><br />Use the form to add an event. You can click the pencil icon next to an event in the right panel to edit it.</div>
         <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">3. Backup</strong><br />Always backup your data before clearing browser cache.</div>
       </div>
     </div>
@@ -500,13 +507,13 @@
     };
 
     const WEEKLY_ALKHAIR_PROGRAMMES = {
-      0: [{ title: "Kuliah Subuh: Syarah Hadis", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      1: [{ title: "Kuliah Subuh: Sirah Nabawi", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Fiqh", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      2: [{ title: "Kuliah Subuh: Adabul Mufrad", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Selawat Muslimah", type: "weekly", category: "Dhuha" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Tafsir", type: "weekly", category: "Dhuha" }, { title: "Majlis Bacaan Yasin & Tahlil", type: "weekly", category: "Mingguan" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      5: [{ title: "Kuliah Subuh: Hadis-Hadis Akhlak", type: "weekly", category: "Subuh" }, { title: "Ngaji Iqra Kanak2 & Remaja", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      6: [{ title: "Kuliah Subuh: Tadabbur Al-Quran", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Bahasa Arab", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }]
+      0: [{ title: "Kuliah Subuh: Syarah Hadis", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Abdul Hadi" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha", time: "10:00", venue: "Classroom 1", host: "Ustaz Haron" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      1: [{ title: "Kuliah Subuh: Sirah Nabawi", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Haron" }, { title: "Kuliah Dhuha: Fiqh", type: "weekly", category: "Dhuha", time: "10:00", venue: "Classroom 2", host: "Ustazah Salbiah" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      2: [{ title: "Kuliah Subuh: Adabul Mufrad", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Harunarrashid" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar", type: "weekly", category: "Dhuha", time: "10:00", venue: "Main Prayer Hall", host: "Ustaz Ahmad Dahri" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Faizal" }, { title: "Kuliah Dhuha: Selawat Muslimah", type: "weekly", category: "Dhuha", time: "10:00", venue: "Main Prayer Hall", host: "Ustazah Kamiseh" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa", type: "weekly", category: "Fizikal", time: "19:30", venue: "Classroom 3", host: "Ustaz Idham" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Faizuddin" }, { title: "Kuliah Dhuha: Tafsir", type: "weekly", category: "Dhuha", time: "10:00", venue: "MPH", host: "Ustaz Abdul Rahman" }, { title: "Majlis Bacaan Yasin & Tahlil", type: "weekly", category: "Mingguan", time: "18:15", venue: "Dewan Serbaguna", host: "Al-Khair Committee" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      5: [{ title: "Kuliah Subuh: Hadis-Hadis Akhlak", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Hakiim" }, { title: "Ngaji Iqra Kanak2 & Remaja", type: "weekly", category: "Fizikal", time: "14:00", venue: "Classroom 1 & 2", host: "Asatizah Team" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }],
+      6: [{ title: "Kuliah Subuh: Tadabbur Al-Quran", type: "weekly", category: "Subuh", time: "05:30", venue: "Main Prayer Hall", host: "Ustaz Faheem" }, { title: "Kuliah Dhuha: Bahasa Arab", type: "weekly", category: "Dhuha", time: "10:00", venue: "Classroom 2", host: "Ustaz Idham" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online", time: "10:00", venue: "Online Zoom", host: "Asatizah Team" }]
     };
 
     const MOE_HOLIDAY_RANGES = [
@@ -518,9 +525,9 @@
     ];
 
     const DEFAULT_ACTIVITIES = [
-      { id: "act-1", date: "2026-12-20", title: "Santai Santai Kayuh 4.0", category: "Jemaah Event", status: "Active" },
-      { id: "act-2", date: "2026-12-26", title: "Youth Futsal Part 2", category: "Youth / Family", status: "Active" },
-      { id: "act-3", date: "2027-02-08", title: "1st Night Terawih", category: "Ramadhan / Raya", status: "Active" }
+      { id: "act-1", date: "2026-12-20", title: "Santai Santai Kayuh 4.0", category: "Jemaah Event", status: "Active", time: "07:00", venue: "Al-Khair Mosque", host: "Youth Wing" },
+      { id: "act-2", date: "2026-12-26", title: "Youth Futsal Part 2", category: "Youth / Family", status: "Active", time: "09:00", venue: "The Cage Dempsey", host: "Youth Wing" },
+      { id: "act-3", date: "2027-02-08", title: "1st Night Terawih", category: "Ramadhan / Raya", status: "Active", time: "20:00", venue: "Main Prayer Hall", host: "Imam & Bilal" }
     ];
 
     let mosqueActivities = loadActivities();
@@ -533,8 +540,9 @@
         const raw = safeGet(STORAGE_KEY_ACTIVITIES);
         if (!raw) { safeSet(STORAGE_KEY_ACTIVITIES, JSON.stringify(DEFAULT_ACTIVITIES)); return [...DEFAULT_ACTIVITIES]; }
         const parsed = JSON.parse(raw);
-        // Map old data to ensure status field exists
-        const sanitized = Array.isArray(parsed) ? parsed.map(a => ({ ...a, status: a.status || "Active" })) : [];
+        const sanitized = Array.isArray(parsed) ? parsed.map(a => ({ 
+          status: "Active", time: "", venue: "", host: "", ...a 
+        })) : [];
         return sanitized.length ? sanitized : [...DEFAULT_ACTIVITIES];
       } catch (e) { return [...DEFAULT_ACTIVITIES]; }
     }
@@ -706,10 +714,19 @@
       }
 
       mosqueActivities.filter((a) => a.date === dateKey).forEach((a) => {
-        if (!items.some((existing) => existing.title === a.title)) items.push({ title: a.title, type: "activity", category: a.category, id: a.id, status: a.status });
+        // Remove existing item with same title to prevent duplicates (e.g. if added to SPECIAL_EVENTS)
+        const existingIdx = items.findIndex(existing => existing.title === a.title);
+        const itemData = { title: a.title, type: "activity", category: a.category, id: a.id, status: a.status, time: a.time, venue: a.venue, host: a.host };
+        if (existingIdx !== -1) items[existingIdx] = itemData;
+        else items.push(itemData);
       });
 
-      return items;
+      // Sort items by time (if available)
+      return items.sort((a, b) => {
+        if (!a.time) return 1;
+        if (!b.time) return -1;
+        return a.time.localeCompare(b.time);
+      });
     }
 
     function populateMonthJumpSelect() {
@@ -787,7 +804,7 @@
         });
 
         html += `
-          <div class="day-cell ${isFriday ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}" onclick="selectCalendarDate('${dateKey}')">
+          <div class="day-cell ${isFriday ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today-bold" : ""}" onclick="selectCalendarDate('${dateKey}')">
             <span class="greg-num">${d}</span>
             <span class="hijri-tag">${hijri.day} ${hijri.monthName}</span>
           </div>
@@ -832,11 +849,25 @@
           const isCancelled = ev.status === "Cancelled" || ev.status === "Closed";
           const titleStyle = isCancelled ? 'text-decoration: line-through; color: var(--text-muted);' : '';
           const badge = isCancelled ? `<span class="pill pill-cancelled" style="margin-left:0.5rem; font-size:0.6rem; padding:0.1rem 0.3rem;">${ev.status.toUpperCase()}</span>` : '';
+          
+          // Only show edit button for custom activities (have an ID)
+          const editBtn = ev.id ? `<button class="btn btn-sm" style="margin-left:auto; padding:0.15rem 0.35rem;" onclick="event.stopPropagation(); startEditActivity('${ev.id}')" title="Edit Activity">✏️</button>` : '';
+
+          // Render rich details
+          const metaHtml = [];
+          if (ev.time) metaHtml.push(`<span>🕒 ${ev.time}</span>`);
+          if (ev.host) metaHtml.push(`<span>🎙️ ${ev.host}</span>`);
+          if (ev.venue) metaHtml.push(`<span>📍 ${ev.venue}</span>`);
 
           return `
-            <div style="background:var(--bg-card); border-left:3px solid ${color}; padding:0.42rem 0.6rem; border-radius:8px; font-size:0.8rem; opacity: ${isCancelled ? '0.7' : '1'};">
-              <strong style="${titleStyle}">${ev.title}</strong>${badge}
-              ${ev.category ? `<span style="color:var(--text-muted); font-size:0.72rem; display:block;">${ev.category}</span>` : ""}
+            <div style="background:var(--bg-card); border-left:3px solid ${color}; padding:0.5rem 0.65rem; border-radius:8px; font-size:0.8rem; opacity: ${isCancelled ? '0.7' : '1'};">
+              <div style="display:flex; align-items:center;">
+                <strong style="${titleStyle}; margin-right:0.3rem;">${ev.title}</strong>
+                ${badge}
+                ${editBtn}
+              </div>
+              ${metaHtml.length ? `<div style="color:var(--text-secondary); font-size:0.72rem; margin-top:0.25rem; display:flex; flex-wrap:wrap; gap:0.5rem;">${metaHtml.join("")}</div>` : ""}
+              ${ev.category ? `<div style="color:var(--text-muted); font-size:0.7rem; margin-top:0.15rem;">${ev.category}</div>` : ""}
             </div>
           `;
         }).join("");
@@ -881,23 +912,30 @@
       const date = document.getElementById("activityDateInput").value || selectedDateStr;
       const category = document.getElementById("activityCategoryInput").value;
       const status = document.getElementById("activityStatusInput").value;
+      const time = document.getElementById("activityTimeInput").value;
+      const host = document.getElementById("activityHostInput").value;
+      const venue = document.getElementById("activityVenueInput").value;
 
       if (!title) { showToast("Please enter a title"); return; }
 
       if (editingActivityId) {
         const idx = mosqueActivities.findIndex((a) => a.id === editingActivityId);
-        if (idx !== -1) mosqueActivities[idx] = { ...mosqueActivities[idx], title, date, category, status };
+        if (idx !== -1) mosqueActivities[idx] = { ...mosqueActivities[idx], title, date, category, status, time, host, venue };
         editingActivityId = null;
         document.getElementById("saveActivityBtn").textContent = "Save";
         document.getElementById("cancelEditBtn").style.display = "none";
         document.getElementById("formTitle").textContent = "+ Add New Activity";
         showToast("Activity updated");
       } else {
-        mosqueActivities.push({ id: "act-" + Date.now(), title, date, category, status });
+        mosqueActivities.push({ id: "act-" + Date.now(), title, date, category, status, time, host, venue });
         showToast("Added to calendar");
       }
 
       document.getElementById("activityTitleInput").value = "";
+      document.getElementById("activityTimeInput").value = "";
+      document.getElementById("activityHostInput").value = "";
+      document.getElementById("activityVenueInput").value = "";
+      
       selectedDateStr = date;
       const [y, m] = date.split("-").map(Number);
       if (y && m) { viewYear = y; viewMonth = m - 1; }
@@ -909,18 +947,30 @@
       const act = mosqueActivities.find((a) => a.id === id);
       if (!act) return;
       editingActivityId = id;
+      
+      // Populate form
       document.getElementById("activityTitleInput").value = act.title;
       document.getElementById("activityDateInput").value = act.date;
       document.getElementById("activityCategoryInput").value = act.category;
       document.getElementById("activityStatusInput").value = act.status || "Active";
+      document.getElementById("activityTimeInput").value = act.time || "";
+      document.getElementById("activityHostInput").value = act.host || "";
+      document.getElementById("activityVenueInput").value = act.venue || "";
+      
       document.getElementById("saveActivityBtn").textContent = "Update";
       document.getElementById("cancelEditBtn").style.display = "inline-flex";
       document.getElementById("formTitle").textContent = "✏️ Edit Activity";
+      
+      // Scroll to form
+      document.getElementById("activityFormCard").scrollIntoView({ behavior: 'smooth' });
     }
 
     function cancelEditActivity() {
       editingActivityId = null;
       document.getElementById("activityTitleInput").value = "";
+      document.getElementById("activityTimeInput").value = "";
+      document.getElementById("activityHostInput").value = "";
+      document.getElementById("activityVenueInput").value = "";
       document.getElementById("saveActivityBtn").textContent = "Save";
       document.getElementById("cancelEditBtn").style.display = "none";
       document.getElementById("formTitle").textContent = "+ Add New Activity";
