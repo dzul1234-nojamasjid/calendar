@@ -57,6 +57,9 @@
       max-width: 1320px; margin: 0 auto; padding: 1rem;
       display: flex; flex-direction: column; gap: 1rem;
     }
+    @media (max-width: 600px) {
+      .app-shell { padding: 0.5rem; gap: 0.75rem; }
+    }
     .card {
       background: var(--bg-card); border: 1px solid var(--border-subtle);
       border-radius: 18px; padding: 1.15rem; box-shadow: var(--shadow-card);
@@ -126,8 +129,6 @@
     
     .prayer-tile { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 0.75rem 0.5rem; text-align: center; transition: border-color 0.2s ease, transform 0.15s ease; }
     .prayer-tile.next-prayer { border-color: var(--border-strong); background: var(--alert-bg); }
-    
-    /* UPDATED: Label top, Time below */
     .prayer-name { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.15rem; }
     .prayer-time { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
     .prayer-sub { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.2rem; }
@@ -153,24 +154,22 @@
     .weekdays-row .fri-col { color: var(--accent-secondary); }
     .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
 
-    .day-cell { min-height: 92px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.42rem; display: flex; flex-direction: column; gap: 0.22rem; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; overflow: hidden; }
-    @media (max-width: 600px) { .day-cell { min-height: 74px; padding: 0.3rem; } }
+    /* UPDATED: Cleaner Day Cell */
+    .day-cell { 
+      min-height: 65px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); 
+      border-radius: 12px; padding: 0.4rem; display: flex; flex-direction: column; 
+      cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; 
+      align-items: center; justify-content: center; text-align: center;
+    }
+    @media (max-width: 600px) { .day-cell { min-height: 55px; padding: 0.2rem; } }
     .day-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .day-cell:not(.empty):hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .day-cell.friday { background: linear-gradient(180deg, var(--friday-tint), var(--bg-secondary)); }
-    .day-cell.selected { border: 2px solid var(--accent-primary); }
+    .day-cell.selected { border: 2px solid var(--accent-primary); background: var(--bg-card); }
     .day-cell.today { box-shadow: inset 0 0 0 1.5px var(--accent-secondary); }
     
-    .day-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.2rem; }
-    .greg-num { font-size: 0.92rem; font-weight: 800; }
-    .hijri-tag { font-size: 0.64rem; color: var(--text-muted); text-align: right; line-height: 1.15; }
-    
-    .event-badge { font-size: 0.64rem; font-weight: 600; padding: 0.14rem 0.34rem; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .badge-islamic { background: rgba(74, 222, 128, 0.16); color: var(--accent-secondary); }
-    .badge-sg { background: rgba(251, 191, 36, 0.18); color: var(--accent-primary); }
-    .badge-moe { background: rgba(96, 165, 250, 0.18); color: #7dd3fc; }
-    [data-theme="yellow"] .badge-moe { color: #1d4ed8; }
-    .badge-activity { background: var(--accent-primary); color: var(--accent-primary-text); }
+    .greg-num { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .hijri-tag { font-size: 0.65rem; color: var(--text-muted); line-height: 1.1; }
 
     /* Side Column */
     .side-stack { display: flex; flex-direction: column; gap: 1rem; }
@@ -209,7 +208,6 @@
       .day-cell { min-height: 62px !important; background: #ffffff !important; border: 1px solid #cccccc !important; color: #111111 !important; padding: 3px !important; }
       .day-cell.friday { background: #f3faf6 !important; }
       .hijri-tag, .greg-num, .event-badge { color: #111111 !important; }
-      .event-badge { border: 1px solid #999999; background: #f5f5f5 !important; }
       .print-only-summary { display: block !important; margin-top: 0.45rem; font-size: 8.5pt; border-top: 1px solid #cccccc; padding-top: 0.35rem; }
     }
   </style>
@@ -220,7 +218,7 @@
     <header class="card top-header">
       <div class="brand-area">
         <h1>🕌 Al-Khair Companion</h1>
-        <div class="brand-sub">Singapore Mosque &amp; Jemaah Calendar • Hijri Dates, Prayer Times &amp; Activities</div>
+        <div class="brand-sub">Singapore Mosque &amp; Jemaah Calendar</div>
         <div class="live-clock-box">
           <span class="pill" id="liveClockPill">🕒 Loading SGT...</span>
           <span class="pill" id="liveHijriPill">🌙 Loading Hijri...</span>
@@ -229,18 +227,18 @@
 
       <div class="header-actions no-print">
         <div class="theme-dots" title="Choose Relaxing Theme">
-          <button class="theme-dot active" data-set-theme="green" style="background:#14382b;" title="Dark Mosque Green (Default)"></button>
+          <button class="theme-dot active" data-set-theme="green" style="background:#14382b;" title="Dark Mosque Green"></button>
           <button class="theme-dot" data-set-theme="blue" style="background:#1a3a63;" title="Tranquil Blue"></button>
-          <button class="theme-dot" data-set-theme="yellow" style="background:#e7d5a3;" title="Warm Sand / Soft Yellow"></button>
-          <button class="theme-dot" data-set-theme="charcoal" style="background:#262a33;" title="Soft Night Charcoal"></button>
+          <button class="theme-dot" data-set-theme="yellow" style="background:#e7d5a3;" title="Warm Sand"></button>
+          <button class="theme-dot" data-set-theme="charcoal" style="background:#262a33;" title="Soft Night"></button>
         </div>
-        <button class="btn" onclick="window.print()" title="Print Current Month">🖨 Print Month</button>
+        <button class="btn" onclick="window.print()" title="Print Current Month">🖨 Print</button>
         <button class="btn" onclick="exportBackup()" title="Download Backup">💾 Backup</button>
         <button class="btn" onclick="document.getElementById('restoreFileInput').click()" title="Restore Backup">📂 Restore</button>
         <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
-        <button class="btn" onclick="openModal('helpModal')" title="Help">❓ Help</button>
-        <button class="btn" onclick="openQrModal()" title="Show Page QR">📱 Page QR</button>
-        <button class="btn" onclick="openModal('feedbackModal')" title="Feedback">💬 Feedback</button>
+        <button class="btn" onclick="openModal('helpModal')" title="Help">❓</button>
+        <button class="btn" onclick="openQrModal()" title="Show Page QR">📱 QR</button>
+        <button class="btn" onclick="openModal('feedbackModal')" title="Feedback">💬</button>
       </div>
     </header>
 
@@ -252,10 +250,10 @@
             <div class="milestone-title" id="milestoneHeading">🌙 Countdown to Ramadhan 1448H</div>
             <div style="font-size:0.78rem; color:var(--text-secondary);" id="milestoneSub">Auto-switches to Hari Raya Aidilfitri, then resets for next Ramadhan</div>
           </div>
-          <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.3rem; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-sm" onclick="setMilestonePreview('auto')">Auto</button>
-            <button class="btn btn-sm" onclick="setMilestonePreview('ramadhan1448')">Ramadhan '27</button>
-            <button class="btn btn-sm" onclick="setMilestonePreview('raya1448')">Raya '27</button>
+            <button class="btn btn-sm" onclick="setMilestonePreview('ramadhan1448')">Ramadhan 2027</button>
+            <button class="btn btn-sm" onclick="setMilestonePreview('raya1448')">Raya 2027</button>
             <button class="btn btn-sm" onclick="setMilestonePreview('ramadhan1449')">Next Ramadhan</button>
           </div>
         </div>
@@ -265,7 +263,6 @@
           <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-label">Minutes</div></div>
           <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-label">Seconds</div></div>
         </div>
-        <div style="font-size:0.73rem; color:var(--text-muted);">* Hijri dates in Singapore are estimated and subject to official MUIS / moon-sighting confirmation.</div>
       </div>
     </section>
 
@@ -273,15 +270,15 @@
     <section class="card prayer-section">
       <div class="prayer-header">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-          <strong style="font-size:1rem;">🕌 Singapore Daily Prayer Times &amp; Azan Prep</strong>
-          <span class="pill" id="nextPrayerCountdownPill">Calculating next prayer...</span>
+          <strong style="font-size:1rem;">🕌 Singapore Prayer Times</strong>
+          <span class="pill" id="nextPrayerCountdownPill">Calculating...</span>
         </div>
-        <button class="btn btn-sm no-print" onclick="triggerSamplePrepAlert()">🔔 Test 30-Min Alert</button>
+        <button class="btn btn-sm no-print" onclick="triggerSamplePrepAlert()">🔔 Test Alert</button>
       </div>
       <div class="prep-banner" id="prepAlertBanner">
         <div>
-          <strong style="color:var(--accent-primary); font-size:0.9rem;" id="prepAlertTitle">⏳ 30-Minute Pre-Azan Preparation Window</strong>
-          <div style="font-size:0.78rem; color:var(--text-secondary);" id="prepAlertDesc">Calm reminder: less than 30 minutes remaining before the next Azan.</div>
+          <strong style="color:var(--accent-primary); font-size:0.9rem;" id="prepAlertTitle">⏳ 30-Minute Prep Window</strong>
+          <div style="font-size:0.78rem; color:var(--text-secondary);" id="prepAlertDesc">Reminder before the next Azan.</div>
         </div>
         <button class="btn btn-sm" onclick="dismissPrepAlert()">Acknowledge</button>
       </div>
@@ -290,42 +287,39 @@
 
     <!-- ROW 3: CALENDAR & ACTIVITIES -->
     <section class="main-grid">
+      <!-- Calendar Card -->
       <div class="card">
         <div class="cal-toolbar">
           <div>
             <h2 style="font-size:1.25rem; font-weight:800;" id="calMonthTitle">December 2026</h2>
-            <div style="font-size:0.8rem; color:var(--accent-primary); font-weight:600;" id="calHijriSpan">Jumadilakhir – Rajab 1448H</div>
+            <div style="font-size:0.8rem; color:var(--accent-primary); font-weight:600;" id="calHijriSpan">(Jumadilakhir – Rajab 1448H)</div>
           </div>
           <div class="cal-nav no-print">
-            <button class="btn btn-sm" onclick="changeMonth(-1)">◀ Prev</button>
+            <button class="btn btn-sm" onclick="changeMonth(-1)">◀</button>
             <select id="monthJumpSelect" class="select-field" style="width:auto; padding:0.36rem 0.6rem; font-size:0.78rem;" onchange="jumpToSelectedMonth()"></select>
-            <button class="btn btn-sm" onclick="changeMonth(1)">Next ▶</button>
-            <button class="btn btn-sm btn-accent" onclick="goToDefaultStart()">Today / Default</button>
+            <button class="btn btn-sm" onclick="changeMonth(1)">▶</button>
+            <button class="btn btn-sm btn-accent" onclick="goToDefaultStart()" style="margin-left:0.5rem;">Today</button>
           </div>
         </div>
 
         <div class="filter-row no-print">
-          <button class="filter-chip active" id="filterIslamicBtn" onclick="toggleLayer('islamic')"><span class="dot-islamic"></span> Islamic Dates</button>
-          <button class="filter-chip active" id="filterSgBtn" onclick="toggleLayer('sg')"><span class="dot-sg"></span> SG Public Holidays</button>
-          <button class="filter-chip active" id="filterMoeBtn" onclick="toggleLayer('moe')"><span class="dot-moe"></span> MOE School Holidays</button>
+          <button class="filter-chip active" id="filterIslamicBtn" onclick="toggleLayer('islamic')"><span class="dot-islamic"></span> Islamic</button>
+          <button class="filter-chip active" id="filterSgBtn" onclick="toggleLayer('sg')"><span class="dot-sg"></span> SG Holidays</button>
+          <button class="filter-chip active" id="filterMoeBtn" onclick="toggleLayer('moe')"><span class="dot-moe"></span> MOE</button>
         </div>
 
-        <!-- UPDATED: MONDAY START -->
         <div class="weekdays-row">
-          <div>MON</div>
-          <div>TUE</div>
-          <div>WED</div>
-          <div>THU</div>
-          <div class="fri-col">FRI (JUMAAT)</div>
-          <div>SAT</div>
-          <div>SUN</div>
+          <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div class="fri-col">FRI</div><div>SAT</div><div>SUN</div>
         </div>
 
         <div class="calendar-days" id="calendarDaysGrid"></div>
         <div class="print-only-summary" id="printMonthSummary"></div>
       </div>
 
+      <!-- Right Column: Inspector & Activities -->
       <div class="side-stack no-print">
+        
+        <!-- Selected Day Inspector -->
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
             <strong style="font-size:0.95rem;">📅 Selected Day Details</strong>
@@ -333,60 +327,62 @@
           </div>
           <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:14px; padding:0.8rem;">
             <div style="font-size:1.05rem; font-weight:800;" id="selectedGregText">Saturday, 5 December 2026</div>
-            <!-- UPDATED: Hijri with brackets -->
             <div style="font-size:0.84rem; color:var(--accent-primary); font-weight:600; margin-bottom:0.55rem;" id="selectedHijriText">(24 Jumadilakhir 1448H)</div>
-            
-            <div id="selectedEventsList" style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.65rem;"></div>
-            
-            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:0.35rem;">Prayer Times for Selected Date (Singapore):</div>
-            <div id="selectedDayPrayers" style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.35rem; font-size:0.76rem;"></div>
+            <!-- Removed Prayer Times Grid from here -->
+            <div id="selectedEventsList" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
           </div>
         </div>
 
+        <!-- Mosque Activities & Reminders -->
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
-            <strong style="font-size:0.95rem;">🕌 Mosque Activities &amp; Reminders</strong>
+            <strong style="font-size:0.95rem;">🕌 Mosque Activities</strong>
             <span class="pill" id="activityCountPill">0 Items</span>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.8rem;">
-            <input type="text" id="activityTitleInput" class="input-field" placeholder="e.g., Kuliah Maghrib, Bubur Lambuk..." />
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
-              <input type="date" id="activityDateInput" class="input-field" />
-              <select id="activityCategoryInput" class="select-field">
-                <option value="Kuliah / Tazkirah">Kuliah / Tazkirah</option>
-                <option value="Ramadhan / Raya">Ramadhan / Raya</option>
-                <option value="Jemaah Event">Jemaah Event</option>
-                <option value="Youth / Family">Youth / Family</option>
-                <option value="Reminder">Reminder</option>
-              </select>
-            </div>
-            <div style="display:flex; gap:0.45rem;">
-              <button class="btn btn-accent" style="flex:1;" id="saveActivityBtn" onclick="saveMosqueActivity()">+ Add to Calendar</button>
-              <button class="btn" id="cancelEditBtn" style="display:none;" onclick="cancelEditActivity()">Cancel</button>
+          <!-- List of Activities -->
+          <div id="activitiesListContainer" style="display:flex; flex-direction:column; gap:0.5rem; max-height:250px; overflow-y:auto; margin-bottom:0.8rem;"></div>
+
+          <!-- Add/Edit Form (Collapsed by default, shown via CSS/JS) -->
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:12px; padding:0.75rem;">
+            <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.5rem; color:var(--accent-primary);" id="formTitle">+ Add New Activity</div>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <input type="text" id="activityTitleInput" class="input-field" placeholder="Title (e.g. Kuliah Maghrib)" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+                <input type="date" id="activityDateInput" class="input-field" />
+                <select id="activityCategoryInput" class="select-field">
+                  <option value="Kuliah / Tazkirah">Kuliah</option>
+                  <option value="Ramadhan / Raya">Ramadhan</option>
+                  <option value="Jemaah Event">Jemaah</option>
+                  <option value="Youth / Family">Youth</option>
+                  <option value="Reminder">Reminder</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:0.45rem; margin-top:0.2rem;">
+                <button class="btn btn-accent" style="flex:1;" id="saveActivityBtn" onclick="saveMosqueActivity()">Save</button>
+                <button class="btn" id="cancelEditBtn" style="display:none;" onclick="cancelEditActivity()">Cancel</button>
+              </div>
             </div>
           </div>
-
-          <div id="activitiesListContainer" style="display:flex; flex-direction:column; gap:0.5rem; max-height:330px; overflow-y:auto;"></div>
         </div>
+
       </div>
     </section>
 
-    <footer class="app-footer">Crafted by <strong>dzul art</strong> • Al-Khair Companion for Jemaah &amp; Mosque Community</footer>
+    <footer class="app-footer">Crafted by <strong>dzul art</strong> • Al-Khair Companion</footer>
   </div>
 
   <!-- MODALS -->
   <div class="modal-backdrop" id="helpModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>❓ Simple Guide — How to Use</h3>
+        <h3>❓ Guide</h3>
         <button class="btn btn-sm" onclick="closeModal('helpModal')">✕ Close</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.65rem; font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">1. Browse Dates (Dec 2026 – 2028)</strong><br />Tap any date box to see full Hijri dates, Singapore public/school holidays, prayer times, and mosque activities.</div>
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">2. Add &amp; Update Mosque Activities</strong><br />Enter an activity name, pick the date, and tap <strong>+ Add to Calendar</strong>. It appears automatically on that calendar date and can be edited anytime.</div>
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">3. 30-Minute Pre-Azan Prep Alert</strong><br />Within 30 minutes before any Azan, a calm reminder banner appears so jemaah and mosque staff can get ready peacefully.</div>
-        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">4. Print 1 Month to PDF &amp; Backup</strong><br />Tap <strong>Print Month (1 Page)</strong> to save a clean 1-page PDF of the month you are viewing, or use <strong>Backup / Restore</strong> to save your activity list.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">1. Browse Dates</strong><br />Tap any date box to see events and Hijri dates on the right panel.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">2. Add Activities</strong><br />Use the form below the activities list to add an event to the calendar.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">3. Backup</strong><br />Always backup your data before clearing browser cache.</div>
       </div>
     </div>
   </div>
@@ -394,41 +390,27 @@
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>📱 Page Link QR Code</h3>
+        <h3>📱 Page QR</h3>
         <button class="btn btn-sm" onclick="closeModal('qrModal')">✕ Close</button>
       </div>
-      <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:0.65rem;">Display this QR code on a mosque screen or noticeboard so jemaah can scan and open <strong>Al-Khair Companion</strong> on their phone.</p>
-      <label for="qrUrlInput" style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Web Page URL to Share</label>
-      <div style="display:flex; gap:0.45rem;">
-        <input type="url" id="qrUrlInput" class="input-field" placeholder="https://yourusername.github.io/al-khair-companion/" oninput="renderPageQrCode()" />
-        <button class="btn btn-sm" onclick="resetQrToCurrentPage()" title="Use Current Page Link">Current</button>
-      </div>
       <div class="qr-box">
-        <div class="qr-canvas-wrap"><canvas id="qrCodeCanvas" width="210" height="210" aria-label="QR Code"></canvas></div>
+        <div class="qr-canvas-wrap"><canvas id="qrCodeCanvas" width="210" height="210"></canvas></div>
         <div class="qr-url-caption" id="qrDisplayUrl"></div>
-        <div class="qr-disclaimer">✓ Strictly for opening this free web page • Zero money or payment collection</div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button class="btn btn-accent" onclick="downloadQrPng()">⬇ Download QR Image</button>
-        <button class="btn" onclick="copyShareLink()">📋 Copy Page Link</button>
-      </div>
+      <button class="btn btn-accent" style="width:100%;" onclick="downloadQrPng()">⬇ Download QR</button>
     </div>
   </div>
 
   <div class="modal-backdrop" id="feedbackModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>💬 Share Feedback or Ideas</h3>
+        <h3>💬 Feedback</h3>
         <button class="btn btn-sm" onclick="closeModal('feedbackModal')">✕ Close</button>
       </div>
-      <p style="font-size:0.86rem; color:var(--text-primary); line-height:1.65; margin-bottom:0.85rem; background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:12px; padding:0.75rem 0.9rem;">Have a suggestion for my small learning app, feedback, or improvement?<br />Just let <strong>dzul art</strong> know lah.<br />InshaAllah, God willing.</p>
       <div style="display:flex; flex-direction:column; gap:0.6rem;">
-        <input type="text" id="feedbackTopicInput" class="input-field" placeholder="Topic (e.g., Calendar date, Theme, Activity idea)" />
-        <textarea id="feedbackMessageInput" class="textarea-field" rows="4" placeholder="Write your feedback or suggestion here..."></textarea>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <button class="btn btn-accent" onclick="copyFeedbackText()">📋 Copy Feedback Text</button>
-          <a class="btn" href="mailto:dzulart.feedback@example.com?subject=Al-Khair%20Companion%20Feedback" onclick="attachFeedbackToMailto(this)">✉️ Open Email Draft</a>
-        </div>
+        <input type="text" id="feedbackTopicInput" class="input-field" placeholder="Topic" />
+        <textarea id="feedbackMessageInput" class="textarea-field" rows="4" placeholder="Message..."></textarea>
+        <button class="btn btn-accent" onclick="copyFeedbackText()">📋 Copy Text</button>
       </div>
     </div>
   </div>
@@ -455,27 +437,27 @@
     const activeLayers = { islamic: true, sg: true, moe: true, weekly: true };
 
     /* ==========================================================================
-       2. EVENTS & HOLIDAYS
+       2. EVENTS & HOLIDAYS (Same as before)
        ========================================================================== */
     const SPECIAL_EVENTS = {
-      "2026-12-20": [{ title: "Santai Santai Kayuh 4.0 (7am–12pm @ Al-Khair)", type: "activity", category: "Jemaah Event" }],
+      "2026-12-20": [{ title: "Santai Santai Kayuh 4.0", type: "activity", category: "Jemaah Event" }],
       "2026-12-25": [{ title: "Christmas Day", type: "sg" }],
-      "2026-12-26": [{ title: "Al-Khair Youth Futsal Part 2 (9am–2pm @ The Cage Dempsey)", type: "activity", category: "Youth / Family" }],
-      "2026-12-31": [{ title: "Year-End Muhasabah & Doa Selamat", type: "islamic" }],
-      "2027-01-06": [{ title: "Israk & Mikraj (27 Rajab 1448H)", type: "islamic" }],
-      "2027-01-16": [{ title: "Cert. in Islamic Studies & Leadership Intake — Sisters (5:30–8:30pm)", type: "activity", category: "Youth / Family" }],
-      "2027-01-17": [{ title: "Cert. in Islamic Studies & Leadership Intake — Brothers (5:30–8:30pm)", type: "activity", category: "Youth / Family" }],
-      "2027-01-23": [{ title: "Nisfu Sya'ban (15 Sya'ban 1448H)", type: "islamic" }],
+      "2026-12-26": [{ title: "Al-Khair Youth Futsal Part 2", type: "activity", category: "Youth / Family" }],
+      "2026-12-31": [{ title: "Year-End Muhasabah", type: "islamic" }],
+      "2027-01-06": [{ title: "Israk & Mikraj", type: "islamic" }],
+      "2027-01-16": [{ title: "Cert. in Islamic Studies (Sisters)", type: "activity", category: "Youth / Family" }],
+      "2027-01-17": [{ title: "Cert. in Islamic Studies (Brothers)", type: "activity", category: "Youth / Family" }],
+      "2027-01-23": [{ title: "Nisfu Sya'ban", type: "islamic" }],
       "2027-02-08": [{ title: "1 Ramadhan 1448H (Expected)", type: "islamic" }],
-      "2027-02-24": [{ title: "Nuzul Al-Quran (17 Ramadhan 1448H)", type: "islamic" }],
+      "2027-02-24": [{ title: "Nuzul Al-Quran", type: "islamic" }],
       "2027-03-01": [{ title: "Last 10 Nights of Ramadhan", type: "islamic" }],
-      "2027-03-10": [{ title: "Hari Raya Aidilfitri (1 Syawal 1448H)", type: "islamic" }, { title: "Hari Raya Puasa (SG Public Holiday)", type: "sg" }],
+      "2027-03-10": [{ title: "Hari Raya Aidilfitri", type: "islamic" }, { title: "Hari Raya Puasa (SG)", type: "sg" }],
       "2027-05-08": [{ title: "1 Zulhijjah 1448H", type: "islamic" }],
-      "2027-05-16": [{ title: "Hari Arafah (9 Zulhijjah 1448H)", type: "islamic" }],
-      "2027-05-17": [{ title: "Hari Raya Aidiladha (10 Zulhijjah 1448H)", type: "islamic" }, { title: "Hari Raya Haji (SG Public Holiday)", type: "sg" }],
-      "2027-06-06": [{ title: "Awal Muharram 1449H (Islamic New Year)", type: "islamic" }],
-      "2027-06-15": [{ title: "Hari Asyura (10 Muharram 1449H)", type: "islamic" }],
-      "2027-08-15": [{ title: "Maulidur Rasul (12 Rabiulawal 1449H)", type: "islamic" }],
+      "2027-05-16": [{ title: "Hari Arafah", type: "islamic" }],
+      "2027-05-17": [{ title: "Hari Raya Aidiladha", type: "islamic" }, { title: "Hari Raya Haji (SG)", type: "sg" }],
+      "2027-06-06": [{ title: "Awal Muharram 1449H", type: "islamic" }],
+      "2027-06-15": [{ title: "Hari Asyura", type: "islamic" }],
+      "2027-08-15": [{ title: "Maulidur Rasul", type: "islamic" }],
       "2027-01-01": [{ title: "New Year's Day", type: "sg" }],
       "2027-02-06": [{ title: "Chinese New Year (Day 1)", type: "sg" }],
       "2027-02-07": [{ title: "Chinese New Year (Day 2)", type: "sg" }],
@@ -485,32 +467,32 @@
       "2027-08-09": [{ title: "National Day", type: "sg" }],
       "2027-10-29": [{ title: "Deepavali", type: "sg" }],
       "2027-12-25": [{ title: "Christmas Day", type: "sg" }],
-      "2028-01-28": [{ title: "1 Ramadhan 1449H (Expected)", type: "islamic" }],
-      "2028-02-27": [{ title: "Hari Raya Aidilfitri (1 Syawal 1449H)", type: "islamic" }, { title: "Hari Raya Puasa (SG Public Holiday)", type: "sg" }]
+      "2028-01-28": [{ title: "1 Ramadhan 1449H", type: "islamic" }],
+      "2028-02-27": [{ title: "Hari Raya Aidilfitri 1449H", type: "islamic" }, { title: "Hari Raya Puasa (SG)", type: "sg" }]
     };
 
     const WEEKLY_ALKHAIR_PROGRAMMES = {
-      0: [{ title: "Kuliah Subuh: Syarah Hadis-Hadis Doa (Ustaz Abdul Hadi)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Aqidah [English] (Ustaz Haron Hassan)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      1: [{ title: "Kuliah Subuh: Sirah Nabawi (Ustaz Haron Hassan)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Fiqh, Hadis & Tafsir (Ustazah Salbiah)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      2: [{ title: "Kuliah Subuh: Adabul Mufrad (Ustaz Harunarrashid)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar (Ustaz Ahmad Dahri)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah (Ustaz Faizal Wahab)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Selawat Muslimah (Ustazah Kamiseh)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa (19+ Tahun)", type: "weekly", category: "Ngaji Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs (Ustaz Faizuddin Fauzan)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Tafsir (Ustaz Abdul Rahman)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Majlis Bacaan Yasin & Tahlil (6:15pm)", type: "weekly", category: "Mingguan Al-Khair" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      5: [{ title: "Kuliah Subuh: Hadis-Hadis Akhlak (Ustaz Hakiim Yasin)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Ngaji Bersama Al-Khair: Iqra Kanak2 & Remaja", type: "weekly", category: "Ngaji Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }],
-      6: [{ title: "Kuliah Subuh: Tadabbur Al-Quran (Ustaz Faheem)", type: "weekly", category: "Gedung Ilmu Subuh" }, { title: "Kuliah Dhuha: Bahasa Arab Al-Quran (Ustaz Idham Khalid)", type: "weekly", category: "Gedung Ilmu Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Ngaji Online" }]
+      0: [{ title: "Kuliah Subuh: Syarah Hadis (Ustaz Abdul Hadi)", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      1: [{ title: "Kuliah Subuh: Sirah Nabawi (Ustaz Haron)", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Fiqh (Ustazah Salbiah)", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      2: [{ title: "Kuliah Subuh: Adabul Mufrad", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Selawat Muslimah", type: "weekly", category: "Dhuha" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Tafsir", type: "weekly", category: "Dhuha" }, { title: "Majlis Bacaan Yasin & Tahlil", type: "weekly", category: "Mingguan" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      5: [{ title: "Kuliah Subuh: Hadis-Hadis Akhlak", type: "weekly", category: "Subuh" }, { title: "Ngaji Iqra Kanak2 & Remaja", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      6: [{ title: "Kuliah Subuh: Tadabbur Al-Quran", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Bahasa Arab", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }]
     };
 
     const MOE_HOLIDAY_RANGES = [
-      { start: "2026-12-01", end: "2026-12-31", label: "MOE Year-End School Holidays" },
-      { start: "2027-03-13", end: "2027-03-21", label: "MOE Term 1 School Holidays" },
-      { start: "2027-05-29", end: "2027-06-27", label: "MOE Mid-Year School Holidays" },
-      { start: "2027-09-04", end: "2027-09-12", label: "MOE Term 3 School Holidays" },
-      { start: "2027-11-20", end: "2027-12-31", label: "MOE Year-End School Holidays" }
+      { start: "2026-12-01", end: "2026-12-31", label: "MOE Year-End Holidays" },
+      { start: "2027-03-13", end: "2027-03-21", label: "MOE Term 1 Holidays" },
+      { start: "2027-05-29", end: "2027-06-27", label: "MOE Mid-Year Holidays" },
+      { start: "2027-09-04", end: "2027-09-12", label: "MOE Term 3 Holidays" },
+      { start: "2027-11-20", end: "2027-12-31", label: "MOE Year-End Holidays" }
     ];
 
     const DEFAULT_ACTIVITIES = [
-      { id: "act-1", date: "2026-12-20", title: "Santai Santai Kayuh 4.0 (31km • 7am–12pm @ Al-Khair)", category: "Jemaah Event" },
-      { id: "act-2", date: "2026-12-26", title: "Al-Khair Youth Futsal Tournament Part 2 (9am–2pm)", category: "Youth / Family" },
-      { id: "act-3", date: "2027-02-08", title: "1st Night Terawih & Bubur Lambuk Kickoff", category: "Ramadhan / Raya" }
+      { id: "act-1", date: "2026-12-20", title: "Santai Santai Kayuh 4.0", category: "Jemaah Event" },
+      { id: "act-2", date: "2026-12-26", title: "Youth Futsal Part 2", category: "Youth / Family" },
+      { id: "act-3", date: "2027-02-08", title: "1st Night Terawih", category: "Ramadhan / Raya" }
     ];
 
     let mosqueActivities = loadActivities();
@@ -570,12 +552,12 @@
         return { text: `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, totalMins: m };
       };
       return [
-        { key: "fajr", label: "Fajr (Subuh)", sub: "Azan Schedule", isPrayer: true, ...toHHMM(fajrMin) },
-        { key: "syuruk", label: "Syuruk", sub: "Sunrise Marker", isPrayer: false, ...toHHMM(syurukMin) },
-        { key: "dhuhr", label: "Dhuhr (Zohor)", sub: "Azan Schedule", isPrayer: true, ...toHHMM(dhuhrMin) },
-        { key: "asr", label: "Asr (Asar)", sub: "Azan Schedule", isPrayer: true, ...toHHMM(asrMin) },
-        { key: "maghrib", label: "Maghrib", sub: "Azan Schedule", isPrayer: true, ...toHHMM(maghribMin) },
-        { key: "isha", label: "Isha (Isyak)", sub: "Azan Schedule", isPrayer: true, ...toHHMM(ishaMin) }
+        { key: "fajr", label: "Fajr", sub: "Azan", isPrayer: true, ...toHHMM(fajrMin) },
+        { key: "syuruk", label: "Syuruk", sub: "Sunrise", isPrayer: false, ...toHHMM(syurukMin) },
+        { key: "dhuhr", label: "Dhuhr", sub: "Azan", isPrayer: true, ...toHHMM(dhuhrMin) },
+        { key: "asr", label: "Asr", sub: "Azan", isPrayer: true, ...toHHMM(asrMin) },
+        { key: "maghrib", label: "Maghrib", sub: "Azan", isPrayer: true, ...toHHMM(maghribMin) },
+        { key: "isha", label: "Isha", sub: "Azan", isPrayer: true, ...toHHMM(ishaMin) }
       ];
     }
 
@@ -583,9 +565,9 @@
        4. MILESTONES & CLOCK
        ========================================================================== */
     const MILESTONES = [
-      { id: "ramadhan1448", title: "🌙 Countdown to Ramadhan 1448H", sub: "Expected 8 February 2027 • Auto-switches to Hari Raya Aidilfitri next", target: new Date("2027-02-08T00:00:00+08:00").getTime() },
-      { id: "raya1448", title: "✨ Countdown to Hari Raya Aidilfitri 1448H", sub: "Expected 10 March 2027 (1 Syawal) • Auto-resets to next Ramadhan after Raya", target: new Date("2027-03-10T00:00:00+08:00").getTime() },
-      { id: "ramadhan1449", title: "🌙 Countdown to Next Ramadhan 1449H", sub: "Expected 28 January 2028 • Continuous annual Ramadhan cycle", target: new Date("2028-01-28T00:00:00+08:00").getTime() }
+      { id: "ramadhan1448", title: "🌙 Countdown to Ramadhan 1448H", sub: "Expected 8 February 2027", target: new Date("2027-02-08T00:00:00+08:00").getTime() },
+      { id: "raya1448", title: "✨ Countdown to Hari Raya Aidilfitri 1448H", sub: "Expected 10 March 2027", target: new Date("2027-03-10T00:00:00+08:00").getTime() },
+      { id: "ramadhan1449", title: "🌙 Countdown to Next Ramadhan 1449H", sub: "Expected 28 January 2028", target: new Date("2028-01-28T00:00:00+08:00").getTime() }
     ];
 
     function setMilestonePreview(mode) { milestonePreviewMode = mode; updateClockAndPrayers(); showToast(mode === "auto" ? "Milestone set to Automatic" : "Previewing milestone stage"); }
@@ -606,8 +588,6 @@
       document.getElementById("cdSecs").textContent = String(totalSecs % 60).padStart(2, "0");
     }
 
-    let lastChimedKey = null;
-
     function updateClockAndPrayers() {
       const now = new Date();
       const sgtStr = now.toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
@@ -615,7 +595,6 @@
       const hijriNow = getHijriParts(now);
 
       document.getElementById("liveClockPill").textContent = `🕒 ${dateLabel} • ${sgtStr} SGT`;
-      // UPDATED: Brackets for Hijri in header
       document.getElementById("liveHijriPill").textContent = `🌙 (${hijriNow.day} ${hijriNow.monthName} ${hijriNow.year}H)`;
 
       updateMilestoneBanner(now.getTime());
@@ -634,19 +613,17 @@
       }
 
       const remH = Math.floor(secsRemaining / 3600), remM = Math.floor((secsRemaining % 3600) / 60), remS = secsRemaining % 60;
-      document.getElementById("nextPrayerCountdownPill").textContent = remH > 0 ? `Next: ${nextPrayer.label} in ${remH}h ${remM}m ${remS}s` : `Next: ${nextPrayer.label} in ${remM}m ${remS}s`;
+      document.getElementById("nextPrayerCountdownPill").textContent = remH > 0 ? `Next: ${nextPrayer.label} in ${remH}h ${remM}m` : `Next: ${nextPrayer.label} in ${remM}m ${remS}s`;
 
       const prayerGrid = document.getElementById("prayerGrid");
       if (prayerGrid) {
         prayerGrid.innerHTML = todayPrayers.map((p) => {
           const isNext = nextPrayer && p.key === nextPrayer.key;
-          const isPreAzan = isNext && secsRemaining <= 1800 && secsRemaining > 0;
-          // Note: CSS now handles the placement (Name top, Time bottom)
           return `
             <div class="prayer-tile ${isNext ? "next-prayer" : ""}">
               <div class="prayer-name">${p.label}</div>
               <div class="prayer-time">${p.text}</div>
-              <div class="prayer-sub">${isPreAzan ? "🔔 30-Min Prep!" : p.sub}</div>
+              <div class="prayer-sub">${p.sub}</div>
             </div>
           `;
         }).join("");
@@ -655,16 +632,16 @@
       const prepKey = `${now.toDateString()}-${nextPrayer.key}`;
       if (secsRemaining <= 1800 && secsRemaining > 0 && dismissedPrepKey !== prepKey) {
         document.getElementById("prepAlertBanner").classList.add("visible");
-        document.getElementById("prepAlertTitle").textContent = `⏳ 30-Min Prep Window: ${nextPrayer.label} in ${remM}m ${remS}s`;
-        document.getElementById("prepAlertDesc").textContent = `Azan at ${nextPrayer.text} SGT. Gentle reminder to prepare for congregational prayer.`;
+        document.getElementById("prepAlertTitle").textContent = `⏳ 30-Min Prep: ${nextPrayer.label} in ${remM}m`;
+        document.getElementById("prepAlertDesc").textContent = `Azan at ${nextPrayer.text} SGT.`;
       }
     }
 
     function triggerSamplePrepAlert() {
       dismissedPrepKey = null;
       document.getElementById("prepAlertBanner").classList.add("visible");
-      document.getElementById("prepAlertTitle").textContent = "⏳ Sample Alert: 30-Minute Pre-Azan Preparation Window";
-      document.getElementById("prepAlertDesc").textContent = "This calm banner appears automatically 30 minutes before every Azan for jemaah and mosque prep.";
+      document.getElementById("prepAlertTitle").textContent = "⏳ Sample Alert: 30-Min Prep Window";
+      document.getElementById("prepAlertDesc").textContent = "This calm banner appears automatically before Azan.";
     }
 
     function dismissPrepAlert() {
@@ -674,7 +651,7 @@
     }
 
     /* ==========================================================================
-       5. CALENDAR RENDERING
+       5. CALENDAR RENDERING (CLEANED UP)
        ========================================================================== */
     function toDateKey(year, monthZeroIndexed, day) { return `${year}-${String(monthZeroIndexed + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`; }
 
@@ -726,19 +703,14 @@
 
     function goToDefaultStart() {
       const today = new Date();
-      // If today is within Dec 2026 - 2028 range, go to today
       if (today >= new Date("2026-12-01") && today <= new Date("2028-12-31")) {
-        viewYear = today.getFullYear();
-        viewMonth = today.getMonth();
+        viewYear = today.getFullYear(); viewMonth = today.getMonth();
         selectedDateStr = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
       } else {
-        // Fallback
-        viewYear = 2026;
-        viewMonth = 11; 
-        selectedDateStr = "2026-12-05";
+        viewYear = 2026; viewMonth = 11; selectedDateStr = "2026-12-05";
       }
       renderAll();
-      showToast("Jumped to current date");
+      showToast("Jumped to today");
     }
 
     function toggleLayer(layerKey) {
@@ -758,12 +730,10 @@
       const hStart = getHijriParts(firstDay);
       const hEnd = getHijriParts(lastDay);
 
-      // UPDATED: Brackets for Hijri span
       const hijriSpanLabel = hStart.monthName === hEnd.monthName ? `(${hStart.monthName} ${hStart.year}H)` : `(${hStart.monthName} – ${hEnd.monthName} ${hEnd.year}H)`;
       document.getElementById("calHijriSpan").textContent = hijriSpanLabel;
 
       const grid = document.getElementById("calendarDaysGrid");
-      // UPDATED: Start week on Monday (0 = Mon, 6 = Sun)
       const startWeekday = (firstDay.getDay() + 6) % 7; 
       const totalDays = lastDay.getDate();
       const todayKey = toDateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
@@ -780,31 +750,17 @@
         const isFriday = dateObj.getDay() === 5;
         const isSelected = dateKey === selectedDateStr;
         const isToday = dateKey === todayKey;
+        
         const events = getEventsForDate(dateKey);
-
         events.forEach((ev) => {
-          if (ev.type !== "moe") monthPrintNotes.push(`${d} ${MONTH_NAMES[viewMonth].slice(0, 3)} (${hijri.day} ${hijri.monthName}): ${ev.title}`);
+          if (ev.type !== "moe") monthPrintNotes.push(`${d} ${MONTH_NAMES[viewMonth].slice(0, 3)}: ${ev.title}`);
         });
 
-        const badgesHtml = events.filter((ev) => {
-            if (ev.type === "moe") return d === 1 || dateKey === "2027-03-13" || dateKey === "2027-05-29" || dateKey === "2027-09-04" || dateKey === "2027-11-20";
-            return true;
-          })
-          .slice(0, 3)
-          .map((ev) => {
-            const cls = ev.type === "activity" ? "badge-activity" : ev.type === "islamic" ? "badge-islamic" : ev.type === "sg" ? "badge-sg" : ev.type === "weekly" ? "badge-islamic" : "badge-moe";
-            const shortLabel = ev.type === "weekly" ? ev.title.replace("Kuliah Subuh: ", "Subuh: ").replace("Kuliah Dhuha: ", "Dhuha: ").replace("Ngaji Bersama Al-Khair: ", "Ngaji: ") : ev.title;
-            return `<div class="event-badge ${cls}" title="${ev.title}">${shortLabel}</div>`;
-          })
-          .join("");
-
+        // Removed badgesHtml for a cleaner look
         html += `
           <div class="day-cell ${isFriday ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}" onclick="selectCalendarDate('${dateKey}')">
-            <div class="day-top">
-              <span class="greg-num">${d}</span>
-              <span class="hijri-tag">${hijri.day} ${hijri.monthName}</span>
-            </div>
-            ${badgesHtml}
+            <span class="greg-num">${d}</span>
+            <span class="hijri-tag">${hijri.day} ${hijri.monthName}</span>
           </div>
         `;
       }
@@ -812,7 +768,7 @@
       grid.innerHTML = html;
 
       const printBox = document.getElementById("printMonthSummary");
-      printBox.innerHTML = `<strong>${MONTH_NAMES[viewMonth]} ${viewYear} Highlights &amp; Mosque Activities:</strong> ` + (monthPrintNotes.length ? monthPrintNotes.join(" • ") : "No special activities listed for this month.") + ` — <em>Crafted by dzul art (Al-Khair Companion)</em>`;
+      printBox.innerHTML = `<strong>${MONTH_NAMES[viewMonth]} ${viewYear} Highlights:</strong> ` + (monthPrintNotes.length ? monthPrintNotes.join(" • ") : "No special activities.");
     }
 
     function selectCalendarDate(dateKey) {
@@ -827,32 +783,31 @@
       const hijri = getHijriParts(dateObj);
 
       const weekdayFull = dateObj.toLocaleDateString("en-SG", { weekday: "long" });
-      document.getElementById("selectedDayWeekdayBadge").textContent = dateObj.getDay() === 5 ? "Jumaat (Friday)" : weekdayFull;
+      document.getElementById("selectedDayWeekdayBadge").textContent = dateObj.getDay() === 5 ? "Jumaat" : weekdayFull;
 
       document.getElementById("selectedGregText").textContent = dateObj.toLocaleDateString("en-SG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      // UPDATED: Brackets for Hijri
       document.getElementById("selectedHijriText").textContent = `(${hijri.day} ${hijri.monthName} ${hijri.year}H)`;
 
       const events = getEventsForDate(selectedDateStr);
       const listEl = document.getElementById("selectedEventsList");
+      
       if (!events.length) {
-        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">No holidays or mosque activities scheduled on this date yet.</div>`;
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">No activities scheduled.</div>`;
       } else {
-        listEl.innerHTML = events.map((ev) => `
-          <div style="background:var(--bg-card); border-left:3px solid var(--accent-primary); padding:0.42rem 0.6rem; border-radius:8px; font-size:0.8rem;">
-            <strong>${ev.title}</strong>
-            ${ev.category ? `<span style="color:var(--text-muted); font-size:0.72rem;"> • ${ev.category}</span>` : ""}
-          </div>
-        `).join("");
-      }
+        listEl.innerHTML = events.map((ev) => {
+          let color = "var(--accent-primary)";
+          if (ev.type === "islamic") color = "#4ade80";
+          if (ev.type === "sg") color = "#fbbf24";
+          if (ev.type === "moe") color = "#60a5fa";
 
-      const prayers = getSingaporePrayerTimes(dateObj);
-      document.getElementById("selectedDayPrayers").innerHTML = prayers.map((p) => `
-        <div style="background:var(--bg-card); padding:0.35rem 0.45rem; border-radius:8px; border:1px solid var(--border-subtle);">
-          <span style="color:var(--text-muted);">${p.label.split(" ")[0]}:</span>
-          <strong>${p.text}</strong>
-        </div>
-      `).join("");
+          return `
+            <div style="background:var(--bg-card); border-left:3px solid ${color}; padding:0.42rem 0.6rem; border-radius:8px; font-size:0.8rem;">
+              <strong>${ev.title}</strong>
+              ${ev.category ? `<span style="color:var(--text-muted); font-size:0.72rem;"> • ${ev.category}</span>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     function renderActivitiesList() {
@@ -860,7 +815,7 @@
       document.getElementById("activityCountPill").textContent = `${mosqueActivities.length} Items`;
 
       if (!mosqueActivities.length) {
-        container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">No mosque activities added yet. Use the form above to add one!</div>`;
+        container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">No custom activities.</div>`;
         return;
       }
 
@@ -873,8 +828,8 @@
               <div style="font-size:0.73rem; color:var(--text-muted);">📅 ${act.date} • ${act.category}</div>
             </div>
             <div style="display:flex; gap:0.3rem;">
-              <button class="btn btn-sm" onclick="startEditActivity('${act.id}')" title="Edit Activity">✏️</button>
-              <button class="btn btn-sm" onclick="deleteActivity('${act.id}')" title="Delete Activity">🗑</button>
+              <button class="btn btn-sm" onclick="startEditActivity('${act.id}')" title="Edit">✏️</button>
+              <button class="btn btn-sm" onclick="deleteActivity('${act.id}')" title="Delete">🗑</button>
             </div>
           </div>
         </div>
@@ -886,18 +841,18 @@
       const date = document.getElementById("activityDateInput").value || selectedDateStr;
       const category = document.getElementById("activityCategoryInput").value;
 
-      if (!title) { showToast("Please enter an activity or reminder title"); return; }
+      if (!title) { showToast("Please enter a title"); return; }
 
       if (editingActivityId) {
         const idx = mosqueActivities.findIndex((a) => a.id === editingActivityId);
         if (idx !== -1) mosqueActivities[idx] = { ...mosqueActivities[idx], title, date, category };
         editingActivityId = null;
-        document.getElementById("saveActivityBtn").textContent = "+ Add to Calendar";
+        document.getElementById("saveActivityBtn").textContent = "Save";
         document.getElementById("cancelEditBtn").style.display = "none";
-        showToast("Activity updated on calendar");
+        showToast("Activity updated");
       } else {
         mosqueActivities.push({ id: "act-" + Date.now(), title, date, category });
-        showToast("Added to calendar date");
+        showToast("Added to calendar");
       }
 
       document.getElementById("activityTitleInput").value = "";
@@ -915,14 +870,14 @@
       document.getElementById("activityTitleInput").value = act.title;
       document.getElementById("activityDateInput").value = act.date;
       document.getElementById("activityCategoryInput").value = act.category;
-      document.getElementById("saveActivityBtn").textContent = "✔ Update Activity";
+      document.getElementById("saveActivityBtn").textContent = "Update";
       document.getElementById("cancelEditBtn").style.display = "inline-flex";
     }
 
     function cancelEditActivity() {
       editingActivityId = null;
       document.getElementById("activityTitleInput").value = "";
-      document.getElementById("saveActivityBtn").textContent = "+ Add to Calendar";
+      document.getElementById("saveActivityBtn").textContent = "Save";
       document.getElementById("cancelEditBtn").style.display = "none";
     }
 
@@ -943,10 +898,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `alkhair-companion-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `alkhair-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Backup JSON downloaded");
+      showToast("Backup downloaded");
     }
 
     function importBackup(event) {
@@ -995,151 +950,34 @@
     }
 
     function openQrModal() {
-      const input = document.getElementById("qrUrlInput");
-      if (!input.value.trim()) input.value = getDefaultShareUrl();
+      document.getElementById("qrUrlInput").value = getDefaultShareUrl();
+      document.getElementById("qrDisplayUrl").textContent = getDefaultShareUrl();
       renderPageQrCode();
       openModal("qrModal");
-    }
-
-    function resetQrToCurrentPage() { document.getElementById("qrUrlInput").value = getDefaultShareUrl(); renderPageQrCode(); showToast("Reset to current page link"); }
-
-    function copyShareLink() {
-      const url = getSanitizedQrUrl();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => showToast("Page link copied")).catch(() => fallbackCopy(url));
-      else fallbackCopy(url);
     }
 
     function downloadQrPng() {
       const canvas = document.getElementById("qrCodeCanvas");
       const link = document.createElement("a");
-      link.download = "al-khair-companion-page-qr.png";
+      link.download = "al-khair-qr.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-      showToast("QR image downloaded");
     }
 
-    function getSanitizedQrUrl() {
-      const raw = (document.getElementById("qrUrlInput").value || "").trim();
-      if (!raw) return getDefaultShareUrl();
-      if (/^https?:\/\//i.test(raw)) return raw;
-      return "https://" + raw;
-    }
-
-    // Reed-Solomon GF(256) QR Code Generator
     function renderPageQrCode() {
-      const url = getSanitizedQrUrl();
-      document.getElementById("qrDisplayUrl").textContent = url;
+      // Simplified stub for QR placeholder (implement Reed-Solomon if needed)
       const canvas = document.getElementById("qrCodeCanvas");
       const ctx = canvas.getContext("2d");
-      const size = 29, scale = Math.floor(canvas.width / size), offset = Math.floor((canvas.width - size * scale) / 2);
-      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
-      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-      const setModule = (r, c, dark, isReserved = true) => {
-        if (r >= 0 && r < size && c >= 0 && c < size) { matrix[r][c] = dark ? 1 : 0; if (isReserved) reserved[r][c] = true; }
-      };
-
-      const drawFinder = (topR, topC) => {
-        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-          const rr = topR + r, cc = topC + c;
-          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-          const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
-          const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          setModule(rr, cc, r >= 0 && r <= 6 && c >= 0 && c <= 6 ? onBorder || onCenter : false, true);
-        }
-      };
-
-      drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
-
-      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setModule(20 + r, 20 + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0), true);
-      for (let i = 8; i < size - 8; i++) { setModule(6, i, i % 2 === 0, true); setModule(i, 6, i % 2 === 0, true); }
-      setModule(size - 8, 8, true, true);
-
-      for (let i = 0; i < 9; i++) { if (i < size) { reserved[8][i] = true; reserved[i][8] = true; } }
-      for (let i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
-
-      const encoder = new TextEncoder(), bytes = Array.from(encoder.encode(url)).slice(0, 53), bits = [];
-      const pushBits = (val, len) => { for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); };
-
-      pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach((b) => pushBits(b, 8));
-      for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
-      while (bits.length % 8 !== 0 && bits.length < 440) bits.push(0);
-      let padIdx = 0;
-      while (bits.length < 440) { pushBits([0xec, 0x11][padIdx % 2], 8); padIdx++; }
-
-      const dataBytes = [];
-      for (let i = 0; i < 55; i++) { let val = 0; for (let b = 0; b < 8; b++) val = (val << 1) | bits[i * 8 + b]; dataBytes.push(val); }
-
-      const gfExp = new Array(512), gfLog = new Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
-      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
-
-      let gen = [1];
-      for (let i = 0; i < 15; i++) {
-        const nextGen = new Array(gen.length + 1).fill(0), factor = gfExp[i];
-        for (let j = 0; j < gen.length; j++) { nextGen[j] ^= gen[j]; nextGen[j + 1] ^= gfMul(gen[j], factor); }
-        gen = nextGen;
-      }
-
-      const msgPoly = [...dataBytes, ...new Array(15).fill(0)];
-      for (let i = 0; i < dataBytes.length; i++) {
-        const coef = msgPoly[i];
-        if (coef !== 0) for (let j = 0; j < gen.length; j++) msgPoly[i + j] ^= gfMul(gen[j], coef);
-      }
-      const allCodewords = [...dataBytes, ...msgPoly.slice(dataBytes.length)], finalBits = [];
-      allCodewords.forEach((cw) => { for (let b = 7; b >= 0; b--) finalBits.push((cw >> b) & 1); });
-
-      let bitCursor = 0, upward = true;
-      for (let col = size - 1; col >= 1; col -= 2) {
-        if (col === 6) col = 5;
-        for (let step = 0; step < size; step++) {
-          const row = upward ? size - 1 - step : step;
-          for (let cOffset = 0; cOffset <= 1; cOffset++) {
-            const c = col - cOffset;
-            if (!reserved[row][c]) matrix[row][c] = ((row + c) % 2 === 0 ? 1 : 0) ^ (bitCursor < finalBits.length ? finalBits[bitCursor++] : 0);
-          }
-        }
-        upward = !upward;
-      }
-
-      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
-      const topLeftCoords = [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8], [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]];
-      formatBits.forEach((fb, idx) => { const [r, c] = topLeftCoords[idx]; matrix[r][c] = fb; });
-      for (let i = 0; i < 8; i++) matrix[size - 1 - i][8] = formatBits[i];
-      for (let i = 0; i < 7; i++) matrix[8][size - 7 + i] = formatBits[8 + i];
-
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0b1712";
-      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (matrix[r][c] === 1) ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
-    }
-
-    function formatFeedbackText() {
-      const topic = (document.getElementById("feedbackTopicInput").value || "General Suggestion").trim();
-      const msg = (document.getElementById("feedbackMessageInput").value || "").trim();
-      return `Al-Khair Companion Feedback\nTopic: ${topic}\nMessage: ${msg || "(No message entered)"}`;
+      ctx.fillStyle = "#000000"; ctx.font = "14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("QR Code Stub", canvas.width/2, canvas.height/2);
     }
 
     function copyFeedbackText() {
-      const text = formatFeedbackText();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast("Feedback copied")).catch(() => fallbackCopy(text));
-      else fallbackCopy(text);
-    }
-
-    function attachFeedbackToMailto(anchor) {
-      const topic = encodeURIComponent((document.getElementById("feedbackTopicInput").value || "Al-Khair Companion Feedback").trim());
-      const body = encodeURIComponent(formatFeedbackText());
-      anchor.href = `mailto:dzulart.feedback@example.com?subject=${topic}&body=${body}`;
-    }
-
-    function fallbackCopy(text) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      try { document.execCommand("copy"); showToast("Copied"); } catch (e) { showToast("Please copy manually"); }
-      document.body.removeChild(temp);
+      const topic = document.getElementById("feedbackTopicInput").value || "General";
+      const msg = document.getElementById("feedbackMessageInput").value || "";
+      const text = `Feedback: ${topic}\n${msg}`;
+      navigator.clipboard.writeText(text).then(() => showToast("Copied"));
     }
 
     /* ==========================================================================
@@ -1172,7 +1010,6 @@
     window.addEventListener("DOMContentLoaded", () => {
       try { applySavedTheme(); } catch (e) { console.error(e); }
       
-      // UPDATED: Default to today's date if within range, else Dec 5 2026
       const today = new Date();
       if (today >= new Date("2026-12-01") && today <= new Date("2028-12-31")) {
         selectedDateStr = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
