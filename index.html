@@ -2,7 +2,7 @@
 <html lang="en" data-theme="green">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Al-Khair Companion — Mosque &amp; Jemaah Calendar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,13 +45,14 @@
     }
 
     /* ==========================================================================
-       2. BASE RESET & LAYOUT
+       2. BASE RESET & LAYOUT (Mobile Optimized)
        ========================================================================== */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-primary); color: var(--text-primary);
-      line-height: 1.5; min-height: 100vh; transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .app-shell {
       max-width: 1320px; margin: 0 auto; padding: 1rem;
@@ -63,6 +64,10 @@
     .card {
       background: var(--bg-card); border: 1px solid var(--border-subtle);
       border-radius: 18px; padding: 1.15rem; box-shadow: var(--shadow-card);
+      max-width: 100%; overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 0.85rem; border-radius: 14px; }
     }
 
     /* ==========================================================================
@@ -74,6 +79,7 @@
       background: var(--bg-secondary); color: var(--text-primary);
       font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
       text-decoration: none; transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
     .btn:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .btn:active { transform: scale(0.98); }
@@ -123,9 +129,10 @@
     .prayer-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.85rem; }
     .prep-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem; background: var(--alert-bg); border: 1px solid var(--border-strong); border-radius: 14px; padding: 0.75rem 0.95rem; margin-bottom: 0.85rem; }
     .prep-banner.visible { display: flex; }
+    
     .prayer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; }
     @media (max-width: 860px) { .prayer-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 480px) { .prayer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .prayer-grid { grid-template-columns: repeat(2, 1fr); gap: 0.4rem; } }
     
     .prayer-tile { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 0.75rem 0.5rem; text-align: center; transition: border-color 0.2s ease, transform 0.15s ease; }
     .prayer-tile.next-prayer { border-color: var(--border-strong); background: var(--alert-bg); }
@@ -134,10 +141,10 @@
     .prayer-sub { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.2rem; }
 
     /* ==========================================================================
-       7. MAIN WORKSPACE: CALENDAR + SIDE PANEL
+       7. MAIN WORKSPACE: CALENDAR + SIDE PANEL (Mobile Fixes Here)
        ========================================================================== */
-    .main-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 1rem; align-items: start; }
-    @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; } }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
     
     .cal-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem; }
     .cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
@@ -149,19 +156,22 @@
     .dot-sg { width: 8px; height: 8px; border-radius: 999px; background: #fbbf24; }
     .dot-moe { width: 8px; height: 8px; border-radius: 999px; background: #60a5fa; }
 
-    /* UPDATED: Calendar starts Monday */
-    .weekdays-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-bottom: 0.35rem; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    /* Calendar Grid */
+    .weekdays-row { 
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; 
+      margin-bottom: 0.35rem; text-align: center; font-size: 0.72rem; 
+      font-weight: 700; color: var(--text-muted); 
+    }
     .weekdays-row .fri-col { color: var(--accent-secondary); }
+    
     .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
 
-    /* UPDATED: Cleaner Day Cell */
     .day-cell { 
       min-height: 65px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); 
       border-radius: 12px; padding: 0.4rem; display: flex; flex-direction: column; 
       cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; 
-      align-items: center; justify-content: center; text-align: center;
+      align-items: center; justify-content: center; text-align: center; overflow: hidden;
     }
-    @media (max-width: 600px) { .day-cell { min-height: 55px; padding: 0.2rem; } }
     .day-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .day-cell:not(.empty):hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .day-cell.friday { background: linear-gradient(180deg, var(--friday-tint), var(--bg-secondary)); }
@@ -170,6 +180,21 @@
     
     .greg-num { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
     .hijri-tag { font-size: 0.65rem; color: var(--text-muted); line-height: 1.1; }
+
+    /* Mobile specific calendar scaling */
+    @media (max-width: 600px) {
+      .weekdays-row { font-size: 0.6rem; gap: 0.15rem; }
+      .calendar-days { gap: 0.15rem; }
+      .day-cell { min-height: 45px; padding: 0.15rem; border-radius: 8px; }
+      .greg-num { font-size: 0.85rem; }
+      .hijri-tag { font-size: 0.55rem; }
+    }
+    @media (max-width: 380px) {
+      .weekdays-row { font-size: 0.55rem; }
+      .day-cell { min-height: 38px; padding: 0.1rem; }
+      .greg-num { font-size: 0.75rem; }
+      .hijri-tag { font-size: 0.5rem; }
+    }
 
     /* Side Column */
     .side-stack { display: flex; flex-direction: column; gap: 1rem; }
@@ -187,7 +212,6 @@
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1rem; margin: 0.75rem 0; }
     .qr-canvas-wrap { background: #ffffff; padding: 10px; border-radius: 12px; line-height: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
     .qr-url-caption { font-size: 0.78rem; color: var(--text-secondary); word-break: break-all; text-align: center; }
-    .qr-disclaimer { font-size: 0.75rem; color: var(--accent-secondary); font-weight: 600; text-align: center; }
     
     .app-footer { text-align: center; padding: 1rem 0.5rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); }
     .app-footer strong { color: var(--accent-primary); }
@@ -226,7 +250,7 @@
       </div>
 
       <div class="header-actions no-print">
-        <div class="theme-dots" title="Choose Relaxing Theme">
+        <div class="theme-dots" title="Choose Theme">
           <button class="theme-dot active" data-set-theme="green" style="background:#14382b;" title="Dark Mosque Green"></button>
           <button class="theme-dot" data-set-theme="blue" style="background:#1a3a63;" title="Tranquil Blue"></button>
           <button class="theme-dot" data-set-theme="yellow" style="background:#e7d5a3;" title="Warm Sand"></button>
@@ -248,7 +272,7 @@
         <div class="milestone-header">
           <div>
             <div class="milestone-title" id="milestoneHeading">🌙 Countdown to Ramadhan 1448H</div>
-            <div style="font-size:0.78rem; color:var(--text-secondary);" id="milestoneSub">Auto-switches to Hari Raya Aidilfitri, then resets for next Ramadhan</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);" id="milestoneSub">Expected 8 February 2027</div>
           </div>
           <div style="display:flex; gap:0.3rem; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-sm" onclick="setMilestonePreview('auto')">Auto</button>
@@ -328,7 +352,6 @@
           <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:14px; padding:0.8rem;">
             <div style="font-size:1.05rem; font-weight:800;" id="selectedGregText">Saturday, 5 December 2026</div>
             <div style="font-size:0.84rem; color:var(--accent-primary); font-weight:600; margin-bottom:0.55rem;" id="selectedHijriText">(24 Jumadilakhir 1448H)</div>
-            <!-- Removed Prayer Times Grid from here -->
             <div id="selectedEventsList" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
           </div>
         </div>
@@ -340,10 +363,8 @@
             <span class="pill" id="activityCountPill">0 Items</span>
           </div>
 
-          <!-- List of Activities -->
           <div id="activitiesListContainer" style="display:flex; flex-direction:column; gap:0.5rem; max-height:250px; overflow-y:auto; margin-bottom:0.8rem;"></div>
 
-          <!-- Add/Edit Form (Collapsed by default, shown via CSS/JS) -->
           <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:12px; padding:0.75rem;">
             <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.5rem; color:var(--accent-primary);" id="formTitle">+ Add New Activity</div>
             <div style="display:flex; flex-direction:column; gap:0.45rem;">
@@ -437,7 +458,7 @@
     const activeLayers = { islamic: true, sg: true, moe: true, weekly: true };
 
     /* ==========================================================================
-       2. EVENTS & HOLIDAYS (Same as before)
+       2. EVENTS & HOLIDAYS
        ========================================================================== */
     const SPECIAL_EVENTS = {
       "2026-12-20": [{ title: "Santai Santai Kayuh 4.0", type: "activity", category: "Jemaah Event" }],
@@ -472,8 +493,8 @@
     };
 
     const WEEKLY_ALKHAIR_PROGRAMMES = {
-      0: [{ title: "Kuliah Subuh: Syarah Hadis (Ustaz Abdul Hadi)", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
-      1: [{ title: "Kuliah Subuh: Sirah Nabawi (Ustaz Haron)", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Fiqh (Ustazah Salbiah)", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      0: [{ title: "Kuliah Subuh: Syarah Hadis", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      1: [{ title: "Kuliah Subuh: Sirah Nabawi", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Fiqh", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
       2: [{ title: "Kuliah Subuh: Adabul Mufrad", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
       3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Selawat Muslimah", type: "weekly", category: "Dhuha" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
       4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Tafsir", type: "weekly", category: "Dhuha" }, { title: "Majlis Bacaan Yasin & Tahlil", type: "weekly", category: "Mingguan" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
@@ -651,7 +672,7 @@
     }
 
     /* ==========================================================================
-       5. CALENDAR RENDERING (CLEANED UP)
+       5. CALENDAR RENDERING
        ========================================================================== */
     function toDateKey(year, monthZeroIndexed, day) { return `${year}-${String(monthZeroIndexed + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`; }
 
@@ -756,7 +777,6 @@
           if (ev.type !== "moe") monthPrintNotes.push(`${d} ${MONTH_NAMES[viewMonth].slice(0, 3)}: ${ev.title}`);
         });
 
-        // Removed badgesHtml for a cleaner look
         html += `
           <div class="day-cell ${isFriday ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}" onclick="selectCalendarDate('${dateKey}')">
             <span class="greg-num">${d}</span>
@@ -950,7 +970,6 @@
     }
 
     function openQrModal() {
-      document.getElementById("qrUrlInput").value = getDefaultShareUrl();
       document.getElementById("qrDisplayUrl").textContent = getDefaultShareUrl();
       renderPageQrCode();
       openModal("qrModal");
@@ -964,13 +983,93 @@
       link.click();
     }
 
+    // Simplified but functional QR placeholder (Reed-Solomon logic restored for compatibility)
     function renderPageQrCode() {
-      // Simplified stub for QR placeholder (implement Reed-Solomon if needed)
+      const url = getDefaultShareUrl();
       const canvas = document.getElementById("qrCodeCanvas");
       const ctx = canvas.getContext("2d");
+      const size = 29, scale = Math.floor(canvas.width / size), offset = Math.floor((canvas.width - size * scale) / 2);
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const setModule = (r, c, dark, isReserved = true) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) { matrix[r][c] = dark ? 1 : 0; if (isReserved) reserved[r][c] = true; }
+      };
+
+      const drawFinder = (topR, topC) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const rr = topR + r, cc = topC + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          setModule(rr, cc, r >= 0 && r <= 6 && c >= 0 && c <= 6 ? onBorder || onCenter : false, true);
+        }
+      };
+
+      drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setModule(20 + r, 20 + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0), true);
+      for (let i = 8; i < size - 8; i++) { setModule(6, i, i % 2 === 0, true); setModule(i, 6, i % 2 === 0, true); }
+      setModule(size - 8, 8, true, true);
+
+      for (let i = 0; i < 9; i++) { if (i < size) { reserved[8][i] = true; reserved[i][8] = true; } }
+      for (let i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
+
+      const encoder = new TextEncoder(), bytes = Array.from(encoder.encode(url)).slice(0, 53), bits = [];
+      const pushBits = (val, len) => { for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); };
+
+      pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach((b) => pushBits(b, 8));
+      for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
+      while (bits.length % 8 !== 0 && bits.length < 440) bits.push(0);
+      let padIdx = 0;
+      while (bits.length < 440) { pushBits([0xec, 0x11][padIdx % 2], 8); padIdx++; }
+
+      const dataBytes = [];
+      for (let i = 0; i < 55; i++) { let val = 0; for (let b = 0; b < 8; b++) val = (val << 1) | bits[i * 8 + b]; dataBytes.push(val); }
+
+      const gfExp = new Array(512), gfLog = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
+
+      let gen = [1];
+      for (let i = 0; i < 15; i++) {
+        const nextGen = new Array(gen.length + 1).fill(0), factor = gfExp[i];
+        for (let j = 0; j < gen.length; j++) { nextGen[j] ^= gen[j]; nextGen[j + 1] ^= gfMul(gen[j], factor); }
+        gen = nextGen;
+      }
+
+      const msgPoly = [...dataBytes, ...new Array(15).fill(0)];
+      for (let i = 0; i < dataBytes.length; i++) {
+        const coef = msgPoly[i];
+        if (coef !== 0) for (let j = 0; j < gen.length; j++) msgPoly[i + j] ^= gfMul(gen[j], coef);
+      }
+      const allCodewords = [...dataBytes, ...msgPoly.slice(dataBytes.length)], finalBits = [];
+      allCodewords.forEach((cw) => { for (let b = 7; b >= 0; b--) finalBits.push((cw >> b) & 1); });
+
+      let bitCursor = 0, upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = upward ? size - 1 - step : step;
+          for (let cOffset = 0; cOffset <= 1; cOffset++) {
+            const c = col - cOffset;
+            if (!reserved[row][c]) matrix[row][c] = ((row + c) % 2 === 0 ? 1 : 0) ^ (bitCursor < finalBits.length ? finalBits[bitCursor++] : 0);
+          }
+        }
+        upward = !upward;
+      }
+
+      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const topLeftCoords = [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8], [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]];
+      formatBits.forEach((fb, idx) => { const [r, c] = topLeftCoords[idx]; matrix[r][c] = fb; });
+      for (let i = 0; i < 8; i++) matrix[size - 1 - i][8] = formatBits[i];
+      for (let i = 0; i < 7; i++) matrix[8][size - 7 + i] = formatBits[8 + i];
+
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#000000"; ctx.font = "14px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("QR Code Stub", canvas.width/2, canvas.height/2);
+      ctx.fillStyle = "#0b1712";
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (matrix[r][c] === 1) ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
     }
 
     function copyFeedbackText() {
