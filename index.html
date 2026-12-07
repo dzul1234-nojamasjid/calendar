@@ -1255,19 +1255,32 @@
     const activeLayers = {
       islamic: true,
       sg: true,
-      moe: true
+      moe: true,
+      weekly: true
     };
 
     /* ==========================================================================
-       2. CURATED ISLAMIC DATES, SINGAPORE PUBLIC HOLIDAYS & MOE SCHOOL HOLIDAYS
+       2. CURATED ISLAMIC DATES, SINGAPORE PUBLIC HOLIDAYS & MASJID AL-KHAIR EVENTS
        ========================================================================== */
     const SPECIAL_EVENTS = {
-      // December 2026
+      // December 2026 (Including Masjid Al-Khair Noticeboard Posters)
+      "2026-12-20": [
+        { title: "Santai Santai Kayuh 4.0 (7am–12pm @ Al-Khair)", type: "activity", category: "Jemaah Event" }
+      ],
       "2026-12-25": [{ title: "Christmas Day", type: "sg" }],
+      "2026-12-26": [
+        { title: "Al-Khair Youth Futsal Part 2 (9am–2pm @ The Cage Dempsey)", type: "activity", category: "Youth / Family" }
+      ],
       "2026-12-31": [{ title: "Year-End Muhasabah & Doa Selamat", type: "islamic" }],
 
-      // 2027 Islamic Milestones (Estimated for Singapore)
+      // 2027 Islamic Milestones & Masjid Al-Khair Intakes
       "2027-01-06": [{ title: "Israk & Mikraj (27 Rajab 1448H)", type: "islamic" }],
+      "2027-01-16": [
+        { title: "Cert. in Islamic Studies & Leadership Intake — Sisters (5:30–8:30pm)", type: "activity", category: "Youth / Family" }
+      ],
+      "2027-01-17": [
+        { title: "Cert. in Islamic Studies & Leadership Intake — Brothers (5:30–8:30pm)", type: "activity", category: "Youth / Family" }
+      ],
       "2027-01-23": [{ title: "Nisfu Sya'ban (15 Sya'ban 1448H)", type: "islamic" }],
       "2027-02-08": [{ title: "1 Ramadhan 1448H (Expected)", type: "islamic" }],
       "2027-02-24": [{ title: "Nuzul Al-Quran (17 Ramadhan 1448H)", type: "islamic" }],
@@ -1305,6 +1318,47 @@
       ]
     };
 
+    // Weekly Recurring Masjid Al-Khair Programmes (0 = Sun, 1 = Mon, ..., 6 = Sat)
+    const WEEKLY_ALKHAIR_PROGRAMMES = {
+      0: [ // Ahad / Sunday
+        { title: "Kuliah Subuh: Syarah Hadis-Hadis Doa (Ustaz Abdul Hadi • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Aqidah [English] (Ustaz Haron Hassan • 10–11am, Level 2 Classroom)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      1: [ // Isnin / Monday
+        { title: "Kuliah Subuh: Sirah Nabawi (Ustaz Haron Hassan • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Fiqh, Hadis & Tafsir (Ustazah Salbiah • 10–11:30am, Bilik Darjah Aras 2)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      2: [ // Selasa / Tuesday
+        { title: "Kuliah Subuh: Adabul Mufrad (Ustaz Harunarrashid • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Dosa-Dosa Besar (Ustaz Ahmad Dahri • 10–11am, Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      3: [ // Rabu / Wednesday
+        { title: "Kuliah Subuh: Syamail Muhammadiyah (Ustaz Faizal Wahab • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Selawat Muslimah (Ustazah Kamiseh • 10–11:30am, Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Ngaji Bersama Al-Khair: Iqra Dewasa (19+ Tahun • Setiap Rabu)", type: "weekly", category: "Ngaji Fizikal" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      4: [ // Khamis / Thursday
+        { title: "Kuliah Subuh: Tazkiyatun Nafs (Ustaz Faizuddin Fauzan • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Tafsir (Ustaz Abdul Rahman • 10–11:30am, Dewan Serbaguna)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Majlis Bacaan Yasin & Tahlil (6:15pm • Aras 1, Dewan Serbaguna)", type: "weekly", category: "Mingguan Al-Khair" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      5: [ // Jumaat / Friday
+        { title: "Kuliah Subuh: Hadis-Hadis Akhlak (Ustaz Hakiim Yasin • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Ngaji Bersama Al-Khair: Iqra Kanak2 (7–12 Thn) & Remaja (13–18 Thn)", type: "weekly", category: "Ngaji Fizikal" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ],
+      6: [ // Sabtu / Saturday
+        { title: "Kuliah Subuh: Tadabbur Al-Quran (Ustaz Faheem • Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Subuh" },
+        { title: "Kuliah Dhuha: Bahasa Arab Al-Quran (Ustaz Idham Khalid • 10–11:30am, Dewan Solat Utama)", type: "weekly", category: "Gedung Ilmu Dhuha" },
+        { title: "Quran Time! 1-to-1 Ngaji Online (Slots: 10am, 2pm, 6pm)", type: "weekly", category: "Ngaji Online" }
+      ]
+    };
+
     // MOE School Holiday Ranges (Inclusive YYYY-MM-DD)
     const MOE_HOLIDAY_RANGES = [
       { start: "2026-12-01", end: "2026-12-31", label: "MOE Year-End School Holidays" },
@@ -1317,14 +1371,14 @@
     const DEFAULT_ACTIVITIES = [
       {
         id: "act-1",
-        date: "2026-12-11",
-        title: "Kuliah Maghrib & Bacaan Yasin Jemaah",
-        category: "Kuliah / Tazkirah"
+        date: "2026-12-20",
+        title: "Santai Santai Kayuh 4.0 (31km • 7am–12pm @ Al-Khair)",
+        category: "Jemaah Event"
       },
       {
         id: "act-2",
-        date: "2026-12-20",
-        title: "School Holiday Youth Mosque Camp",
+        date: "2026-12-26",
+        title: "Al-Khair Youth Futsal Tournament Part 2 (9am–2pm)",
         category: "Youth / Family"
       },
       {
@@ -1551,23 +1605,28 @@
       const remH = Math.floor(secsRemaining / 3600);
       const remM = Math.floor((secsRemaining % 3600) / 60);
       const remS = secsRemaining % 60;
-      document.getElementById("nextPrayerCountdownPill").textContent =
-        `Next: ${nextPrayer.label} in ${remH}h ${remM}m ${remS}s`;
+      const countdownLabel =
+        remH > 0
+          ? `Next: ${nextPrayer.label} in ${remH}h ${remM}m ${remS}s`
+          : `Next: ${nextPrayer.label} in ${remM}m ${remS}s`;
+      document.getElementById("nextPrayerCountdownPill").textContent = countdownLabel;
 
-      // Render prayer grid
-      const grid = document.getElementById("prayerGrid");
-      grid.innerHTML = todayPrayers
-        .map((p) => {
-          const isNext = p.key === nextPrayer.key;
-          return `
-            <div class="prayer-tile ${isNext ? "next-prayer" : ""}">
-              <div class="prayer-name">${p.label}</div>
-              <div class="prayer-time">${p.text}</div>
-              <div class="prayer-sub">${isNext ? "⏳ Upcoming Azan" : p.sub}</div>
-            </div>
-          `;
-        })
-        .join("");
+      const prayerGrid = document.getElementById("prayerGrid");
+      if (prayerGrid) {
+        prayerGrid.innerHTML = todayPrayers
+          .map((p) => {
+            const isNext = nextPrayer && p.key === nextPrayer.key;
+            const isPreAzan = isNext && secsRemaining <= 1800 && secsRemaining > 0;
+            return `
+              <div class="prayer-tile ${isNext ? "next-prayer" : ""}">
+                <div class="prayer-name">${p.label}</div>
+                <div class="prayer-time">${p.text}</div>
+                <div class="prayer-sub">${isPreAzan ? "🔔 30-Min Prep!" : p.sub}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
 
       // 30-Minute Pre-Azan Window Check (<= 1800 seconds)
       const prepKey = `${now.toDateString()}-${nextPrayer.key}`;
@@ -1758,6 +1817,7 @@
       base.forEach((ev) => {
         if (ev.type === "islamic" && activeLayers.islamic) items.push(ev);
         if (ev.type === "sg" && activeLayers.sg) items.push(ev);
+        if (ev.type === "activity") items.push(ev);
       });
 
       if (activeLayers.moe) {
@@ -1767,10 +1827,20 @@
         }
       }
 
+      if (activeLayers.weekly) {
+        const [yy, mm, dd] = dateKey.split("-").map(Number);
+        const dow = new Date(yy, mm - 1, dd).getDay();
+        const weeklyList = WEEKLY_ALKHAIR_PROGRAMMES[dow] || [];
+        weeklyList.forEach((w) => items.push(w));
+      }
+
       mosqueActivities
         .filter((a) => a.date === dateKey)
         .forEach((a) => {
-          items.push({ title: a.title, type: "activity", category: a.category, id: a.id });
+          // Avoid duplicate if already in SPECIAL_EVENTS with exact title
+          if (!items.some((existing) => existing.title === a.title)) {
+            items.push({ title: a.title, type: "activity", category: a.category, id: a.id });
+          }
         });
 
       return items;
@@ -1824,6 +1894,7 @@
       document.getElementById("filterIslamicBtn").classList.toggle("active", activeLayers.islamic);
       document.getElementById("filterSgBtn").classList.toggle("active", activeLayers.sg);
       document.getElementById("filterMoeBtn").classList.toggle("active", activeLayers.moe);
+      document.getElementById("filterWeeklyBtn").classList.toggle("active", activeLayers.weekly);
       renderAll();
     }
 
@@ -1870,8 +1941,13 @@
         });
 
         const badgesHtml = events
-          .filter((ev) => ev.type !== "moe" || d === 1 || dateKey === "2027-03-13" || dateKey === "2027-05-29" || dateKey === "2027-09-04" || dateKey === "2027-11-20")
-          .slice(0, 2)
+          .filter((ev) => {
+            if (ev.type === "moe") {
+              return d === 1 || dateKey === "2027-03-13" || dateKey === "2027-05-29" || dateKey === "2027-09-04" || dateKey === "2027-11-20";
+            }
+            return true;
+          })
+          .slice(0, 3)
           .map((ev) => {
             const cls =
               ev.type === "activity"
@@ -1880,8 +1956,14 @@
                 ? "badge-islamic"
                 : ev.type === "sg"
                 ? "badge-sg"
+                : ev.type === "weekly"
+                ? "badge-islamic"
                 : "badge-moe";
-            return `<div class="event-badge ${cls}" title="${ev.title}">${ev.title}</div>`;
+            // Shorten weekly labels slightly on small grid cells while keeping full text in Selected Day Details
+            const shortLabel = ev.type === "weekly"
+              ? ev.title.replace("Kuliah Subuh: ", "Subuh: ").replace("Kuliah Dhuha: ", "Dhuha: ").replace("Ngaji Bersama Al-Khair: ", "Ngaji: ")
+              : ev.title;
+            return `<div class="event-badge ${cls}" title="${ev.title}">${shortLabel}</div>`;
           })
           .join("");
 
