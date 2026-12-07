@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Al-Khair Companion — Mosque &amp; Jemaah Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES
+       ========================================================================== */
+    :root, [data-theme="green"] {
+      --bg-primary: #0b1914; --bg-secondary: #11241d; --bg-card: #162e25; --bg-card-hover: #1d3a2f;
+      --border-subtle: rgba(167, 215, 193, 0.16); --border-strong: rgba(232, 194, 102, 0.45);
+      --text-primary: #f2f7f4; --text-secondary: #bdd3c8; --text-muted: #84a696;
+      --accent-primary: #e8c266; --accent-primary-text: #14211b; --accent-secondary: #56c596;
+      --friday-tint: rgba(86, 197, 150, 0.12); --alert-bg: rgba(232, 194, 102, 0.16);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --danger-color: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+    }
+    [data-theme="blue"] {
+      --bg-primary: #0c1726; --bg-secondary: #122238; --bg-card: #172b46; --bg-card-hover: #1e3657;
+      --border-subtle: rgba(168, 203, 240, 0.16); --border-strong: rgba(125, 211, 252, 0.45);
+      --text-primary: #f1f6fc; --text-secondary: #bfd4ec; --text-muted: #83a2c4;
+      --accent-primary: #7dd3fc; --accent-primary-text: #0b192c; --accent-secondary: #38bdf8;
+      --friday-tint: rgba(56, 189, 248, 0.12); --alert-bg: rgba(125, 211, 252, 0.15);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.3);
+      --danger-color: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.15);
+    }
+    [data-theme="yellow"] {
+      --bg-primary: #f6efd9; --bg-secondary: #ede2c2; --bg-card: #fbf6e8; --bg-card-hover: #f3ead0;
+      --border-subtle: rgba(110, 84, 34, 0.18); --border-strong: rgba(161, 108, 22, 0.55);
+      --text-primary: #2c2110; --text-secondary: #574426; --text-muted: #7c6540;
+      --accent-primary: #b4690e; --accent-primary-text: #fffdf7; --accent-secondary: #2f7d4d;
+      --friday-tint: rgba(47, 125, 77, 0.1); --alert-bg: rgba(180, 105, 14, 0.14);
+      --shadow-card: 0 8px 22px rgba(74, 54, 18, 0.1);
+      --danger-color: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.1);
+    }
+    [data-theme="charcoal"] {
+      --bg-primary: #121417; --bg-secondary: #191c21; --bg-card: #20242b; --bg-card-hover: #282d36;
+      --border-subtle: rgba(255, 255, 255, 0.12); --border-strong: rgba(232, 194, 102, 0.45);
+      --text-primary: #f3f4f6; --text-secondary: #c5cbd3; --text-muted: #8b94a0;
+      --accent-primary: #e8c266; --accent-primary-text: #181a1f; --accent-secondary: #6ee7b7;
+      --friday-tint: rgba(110, 231, 183, 0.1); --alert-bg: rgba(232, 194, 102, 0.15);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --danger-color: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.15);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & LAYOUT
+       ========================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary); color: var(--text-primary);
+      line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .app-shell {
+      max-width: 1320px; margin: 0 auto; padding: 1rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    @media (max-width: 600px) { .app-shell { padding: 0.5rem; gap: 0.75rem; } }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 1.15rem; box-shadow: var(--shadow-card);
+      max-width: 100%; overflow: hidden;
+    }
+    @media (max-width: 600px) { .card { padding: 0.85rem; border-radius: 14px; } }
+
+    /* ==========================================================================
+       3. BUTTONS, INPUTS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.52rem 0.85rem; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 0.38rem 0.65rem; font-size: 0.76rem; border-radius: 10px; }
+    .btn-accent { background: var(--accent-primary); color: var(--accent-primary-text); border-color: transparent; }
+    .btn-accent:hover { filter: brightness(1.06); background: var(--accent-primary); }
+
+    .input-field, .textarea-field, .select-field {
+      width: 100%; background: var(--bg-secondary); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); border-radius: 11px;
+      padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.84rem; outline: none;
+    }
+    .input-field:focus, .textarea-field:focus, .select-field:focus { border-color: var(--accent-primary); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    }
+    .pill-cancelled {
+      background: var(--danger-bg); color: var(--danger-color); border-color: var(--danger-color);
+    }
+
+    /* ==========================================================================
+       4. HEADER
+       ========================================================================== */
+    .top-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; }
+    .brand-area h1 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.15rem; }
+    .live-clock-box { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.45rem; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .theme-dots { display: inline-flex; align-items: center; gap: 0.35rem; background: var(--bg-secondary); padding: 0.3rem 0.5rem; border-radius: 12px; border: 1px solid var(--border-subtle); }
+    .theme-dot { width: 22px; height: 22px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.35); cursor: pointer; transition: transform 0.15s ease; }
+    .theme-dot.active { transform: scale(1.16); border-color: var(--accent-primary); box-shadow: 0 0 0 2px var(--bg-card); }
+
+    /* ==========================================================================
+       5. CHAINED MILESTONE COUNTDOWN
+       ========================================================================== */
+    .top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; }
+    @media (max-width: 920px) { .top-grid { grid-template-columns: 1fr; } }
+    .milestone-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .milestone-title { font-size: 1.05rem; font-weight: 700; color: var(--accent-primary); }
+    .countdown-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0.75rem 0; }
+    .cd-unit { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 0.65rem 0.4rem; text-align: center; }
+    .cd-num { font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .cd-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* ==========================================================================
+       6. PRAYER TIMES
+       ========================================================================== */
+    .prayer-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.85rem; }
+    .prep-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem; background: var(--alert-bg); border: 1px solid var(--border-strong); border-radius: 14px; padding: 0.75rem 0.95rem; margin-bottom: 0.85rem; }
+    .prep-banner.visible { display: flex; }
+    
+    .prayer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; }
+    @media (max-width: 860px) { .prayer-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { .prayer-grid { grid-template-columns: repeat(2, 1fr); gap: 0.4rem; } }
+    
+    .prayer-tile { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 0.75rem 0.5rem; text-align: center; transition: border-color 0.2s ease, transform 0.15s ease; }
+    .prayer-tile.next-prayer { border-color: var(--border-strong); background: var(--alert-bg); }
+    .prayer-name { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.15rem; }
+    .prayer-time { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .prayer-sub { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* ==========================================================================
+       7. MAIN WORKSPACE
+       ========================================================================== */
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 1024px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
+    
+    .cal-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem; }
+    .cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.65rem; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .filter-chip.active { border-color: var(--border-strong); color: var(--text-primary); }
+    
+    .dot-islamic { width: 8px; height: 8px; border-radius: 999px; background: #4ade80; }
+    .dot-sg { width: 8px; height: 8px; border-radius: 999px; background: #fbbf24; }
+    .dot-moe { width: 8px; height: 8px; border-radius: 999px; background: #60a5fa; }
+
+    .weekdays-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-bottom: 0.35rem; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .weekdays-row .fri-col { color: var(--accent-secondary); }
+    .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+
+    .day-cell { 
+      min-height: 65px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); 
+      border-radius: 12px; padding: 0.4rem; display: flex; flex-direction: column; 
+      cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; 
+      align-items: center; justify-content: center; text-align: center; overflow: hidden;
+    }
+    .day-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .day-cell:not(.empty):hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .day-cell.friday { background: linear-gradient(180deg, var(--friday-tint), var(--bg-secondary)); }
+    .day-cell.selected { border: 2px solid var(--accent-primary); background: var(--bg-card); }
+    .day-cell.today { box-shadow: inset 0 0 0 1.5px var(--accent-secondary); }
+    
+    .greg-num { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .hijri-tag { font-size: 0.65rem; color: var(--text-muted); line-height: 1.1; }
+
+    @media (max-width: 600px) {
+      .weekdays-row { font-size: 0.6rem; gap: 0.15rem; }
+      .calendar-days { gap: 0.15rem; }
+      .day-cell { min-height: 45px; padding: 0.15rem; border-radius: 8px; }
+      .greg-num { font-size: 0.85rem; }
+      .hijri-tag { font-size: 0.55rem; }
+    }
+
+    /* Side Column */
+    .side-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .activity-item { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.65rem 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .activity-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    
+    /* Cancelled styling */
+    .is-cancelled { opacity: 0.7; }
+    .is-cancelled .title-text { text-decoration: line-through; color: var(--text-muted); }
+
+    /* ==========================================================================
+       8. MODALS, FOOTER & TOAST
+       ========================================================================== */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.66); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 18px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 1.2rem; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+    
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1rem; margin: 0.75rem 0; }
+    .qr-canvas-wrap { background: #ffffff; padding: 10px; border-radius: 12px; line-height: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+    .qr-url-caption { font-size: 0.78rem; color: var(--text-secondary); word-break: break-all; text-align: center; }
+    
+    .app-footer { text-align: center; padding: 1rem 0.5rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); }
+    .app-footer strong { color: var(--accent-primary); }
+    .toast { position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--accent-primary); color: var(--accent-primary-text); padding: 0.65rem 1rem; border-radius: 12px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 1200; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       9. PRINT STYLESHEET
+       ========================================================================== */
+    .print-only-summary { display: none; }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #ffffff !important; color: #111111 !important; font-size: 10pt; }
+      .no-print, .top-grid, .prayer-section, .side-stack, .filter-row, .cal-nav, .modal-backdrop, .toast { display: none !important; }
+      .app-shell { max-width: 100%; padding: 0; gap: 0.4rem; }
+      .card { background: #ffffff !important; color: #111111 !important; border: 1px solid #bbbbbb !important; box-shadow: none !important; padding: 0.55rem !important; }
+      .main-grid { display: block !important; }
+      .day-cell { min-height: 62px !important; background: #ffffff !important; border: 1px solid #cccccc !important; color: #111111 !important; padding: 3px !important; }
+      .day-cell.friday { background: #f3faf6 !important; }
+      .hijri-tag, .greg-num, .event-badge { color: #111111 !important; }
+      .print-only-summary { display: block !important; margin-top: 0.45rem; font-size: 8.5pt; border-top: 1px solid #cccccc; padding-top: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="card top-header">
+      <div class="brand-area">
+        <h1>🕌 Al-Khair Companion</h1>
+        <div class="brand-sub">Singapore Mosque &amp; Jemaah Calendar</div>
+        <div class="live-clock-box">
+          <span class="pill" id="liveClockPill">🕒 Loading SGT...</span>
+          <span class="pill" id="liveHijriPill">🌙 Loading Hijri...</span>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <div class="theme-dots" title="Choose Theme">
+          <button class="theme-dot active" data-set-theme="green" style="background:#14382b;" title="Dark Mosque Green"></button>
+          <button class="theme-dot" data-set-theme="blue" style="background:#1a3a63;" title="Tranquil Blue"></button>
+          <button class="theme-dot" data-set-theme="yellow" style="background:#e7d5a3;" title="Warm Sand"></button>
+          <button class="theme-dot" data-set-theme="charcoal" style="background:#262a33;" title="Soft Night"></button>
+        </div>
+        <button class="btn" onclick="window.print()" title="Print Current Month">🖨 Print</button>
+        <button class="btn" onclick="exportBackup()" title="Download Backup">💾 Backup</button>
+        <button class="btn" onclick="document.getElementById('restoreFileInput').click()" title="Restore Backup">📂 Restore</button>
+        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        <button class="btn" onclick="openModal('helpModal')" title="Help">❓</button>
+        <button class="btn" onclick="openQrModal()" title="Show Page QR">📱 QR</button>
+        <button class="btn" onclick="openModal('feedbackModal')" title="Feedback">💬</button>
+      </div>
+    </header>
+
+    <!-- ROW 1: MILESTONE COUNTDOWN -->
+    <section class="top-grid no-print">
+      <div class="card">
+        <div class="milestone-header">
+          <div>
+            <div class="milestone-title" id="milestoneHeading">🌙 Countdown to Ramadhan 1448H</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);" id="milestoneSub">Expected 8 February 2027</div>
+          </div>
+          <div style="display:flex; gap:0.3rem; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm" onclick="setMilestonePreview('auto')">Auto</button>
+            <button class="btn btn-sm" onclick="setMilestonePreview('ramadhan1448')">Ramadhan 2027</button>
+            <button class="btn btn-sm" onclick="setMilestonePreview('raya1448')">Raya 2027</button>
+            <button class="btn btn-sm" onclick="setMilestonePreview('ramadhan1449')">Next Ramadhan</button>
+          </div>
+        </div>
+        <div class="countdown-boxes">
+          <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-label">Days</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-label">Hours</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-label">Minutes</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-label">Seconds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: PRAYER TIMES -->
+    <section class="card prayer-section">
+      <div class="prayer-header">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+          <strong style="font-size:1rem;">🕌 Singapore Prayer Times</strong>
+          <span class="pill" id="nextPrayerCountdownPill">Calculating...</span>
+        </div>
+        <button class="btn btn-sm no-print" onclick="triggerSamplePrepAlert()">🔔 Test Alert</button>
+      </div>
+      <div class="prep-banner" id="prepAlertBanner">
+        <div>
+          <strong style="color:var(--accent-primary); font-size:0.9rem;" id="prepAlertTitle">⏳ 30-Minute Prep Window</strong>
+          <div style="font-size:0.78rem; color:var(--text-secondary);" id="prepAlertDesc">Reminder before the next Azan.</div>
+        </div>
+        <button class="btn btn-sm" onclick="dismissPrepAlert()">Acknowledge</button>
+      </div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+    </section>
+
+    <!-- ROW 3: CALENDAR & ACTIVITIES -->
+    <section class="main-grid">
+      <!-- Calendar Card -->
+      <div class="card">
+        <div class="cal-toolbar">
+          <div>
+            <h2 style="font-size:1.25rem; font-weight:800;" id="calMonthTitle">December 2026</h2>
+            <div style="font-size:0.8rem; color:var(--accent-primary); font-weight:600;" id="calHijriSpan">(Jumadilakhir – Rajab 1448H)</div>
+          </div>
+          <div class="cal-nav no-print">
+            <button class="btn btn-sm" onclick="changeMonth(-1)">◀</button>
+            <select id="monthJumpSelect" class="select-field" style="width:auto; padding:0.36rem 0.6rem; font-size:0.78rem;" onchange="jumpToSelectedMonth()"></select>
+            <button class="btn btn-sm" onclick="changeMonth(1)">▶</button>
+            <button class="btn btn-sm btn-accent" onclick="goToDefaultStart()" style="margin-left:0.5rem;">Today</button>
+          </div>
+        </div>
+
+        <div class="filter-row no-print">
+          <button class="filter-chip active" id="filterIslamicBtn" onclick="toggleLayer('islamic')"><span class="dot-islamic"></span> Islamic</button>
+          <button class="filter-chip active" id="filterSgBtn" onclick="toggleLayer('sg')"><span class="dot-sg"></span> SG Holidays</button>
+          <button class="filter-chip active" id="filterMoeBtn" onclick="toggleLayer('moe')"><span class="dot-moe"></span> MOE</button>
+        </div>
+
+        <div class="weekdays-row">
+          <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div class="fri-col">FRI</div><div>SAT</div><div>SUN</div>
+        </div>
+
+        <div class="calendar-days" id="calendarDaysGrid"></div>
+        <div class="print-only-summary" id="printMonthSummary"></div>
+      </div>
+
+      <!-- Right Column: Inspector & Activities -->
+      <div class="side-stack no-print">
+        
+        <!-- Selected Day Inspector -->
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
+            <strong style="font-size:0.95rem;">📅 Selected Day Details</strong>
+            <span class="pill" id="selectedDayWeekdayBadge">Day</span>
+          </div>
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:14px; padding:0.8rem;">
+            <div style="font-size:1.05rem; font-weight:800;" id="selectedGregText">Saturday, 5 December 2026</div>
+            <div style="font-size:0.84rem; color:var(--accent-primary); font-weight:600; margin-bottom:0.55rem;" id="selectedHijriText">(24 Jumadilakhir 1448H)</div>
+            <div id="selectedEventsList" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
+          </div>
+        </div>
+
+        <!-- Mosque Activities & Reminders -->
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
+            <strong style="font-size:0.95rem;">🕌 Mosque Activities</strong>
+            <span class="pill" id="activityCountPill">0 Items</span>
+          </div>
+
+          <div id="activitiesListContainer" style="display:flex; flex-direction:column; gap:0.5rem; max-height:250px; overflow-y:auto; margin-bottom:0.8rem;"></div>
+
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:12px; padding:0.75rem;">
+            <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.5rem; color:var(--accent-primary);" id="formTitle">+ Add New Activity</div>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <input type="text" id="activityTitleInput" class="input-field" placeholder="Title (e.g. Kuliah Maghrib)" />
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+                <input type="date" id="activityDateInput" class="input-field" />
+                <select id="activityCategoryInput" class="select-field">
+                  <option value="Kuliah / Tazkirah">Kuliah</option>
+                  <option value="Ramadhan / Raya">Ramadhan</option>
+                  <option value="Jemaah Event">Jemaah</option>
+                  <option value="Youth / Family">Youth</option>
+                  <option value="Reminder">Reminder</option>
+                </select>
+              </div>
+
+              <!-- NEW: Status Dropdown -->
+              <select id="activityStatusInput" class="select-field">
+                <option value="Active">Status: Active / On Schedule</option>
+                <option value="Cancelled">Status: Cancelled</option>
+                <option value="Closed">Status: Closed / Full</option>
+              </select>
+
+              <div style="display:flex; gap:0.45rem; margin-top:0.2rem;">
+                <button class="btn btn-accent" style="flex:1;" id="saveActivityBtn" onclick="saveMosqueActivity()">Save</button>
+                <button class="btn" id="cancelEditBtn" style="display:none;" onclick="cancelEditActivity()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="app-footer">Crafted by <strong>dzul art</strong> • Al-Khair Companion</footer>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>❓ Guide</h3>
+        <button class="btn btn-sm" onclick="closeModal('helpModal')">✕ Close</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.65rem; font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">1. Browse Dates</strong><br />Tap any date box to see events and Hijri dates on the right panel.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">2. Add Activities</strong><br />Use the form below the activities list to add an event. You can also mark an event as "Cancelled" if it doesn't proceed.</div>
+        <div style="background:var(--bg-secondary); padding:0.65rem 0.8rem; border-radius:12px;"><strong style="color:var(--text-primary);">3. Backup</strong><br />Always backup your data before clearing browser cache.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📱 Page QR</h3>
+        <button class="btn btn-sm" onclick="closeModal('qrModal')">✕ Close</button>
+      </div>
+      <div class="qr-box">
+        <div class="qr-canvas-wrap"><canvas id="qrCodeCanvas" width="210" height="210"></canvas></div>
+        <div class="qr-url-caption" id="qrDisplayUrl"></div>
+      </div>
+      <button class="btn btn-accent" style="width:100%;" onclick="downloadQrPng()">⬇ Download QR</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="feedbackModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💬 Feedback</h3>
+        <button class="btn btn-sm" onclick="closeModal('feedbackModal')">✕ Close</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.6rem;">
+        <input type="text" id="feedbackTopicInput" class="input-field" placeholder="Topic" />
+        <textarea id="feedbackMessageInput" class="textarea-field" rows="4" placeholder="Message..."></textarea>
+        <button class="btn btn-accent" onclick="copyFeedbackText()">📋 Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    /* ==========================================================================
+       1. STATE & STORAGE
+       ========================================================================== */
+    const STORAGE_KEY_ACTIVITIES = "alkhair_companion_activities_v1";
+    const STORAGE_KEY_THEME = "alkhair_companion_theme_v1";
+
+    const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const HIJRI_MONTHS_FULL = ["Muharram", "Safar", "Rabiulawal", "Rabiulakhir", "Jumadilawal", "Jumadilakhir", "Rajab", "Sya'ban", "Ramadhan", "Syawal", "Zulkaedah", "Zulhijjah"];
+
+    let viewYear = 2026;
+    let viewMonth = 11;
+    let selectedDateStr = "2026-12-05";
+    let editingActivityId = null;
+    let milestonePreviewMode = "auto";
+    let dismissedPrepKey = null;
+
+    const activeLayers = { islamic: true, sg: true, moe: true, weekly: true };
+
+    /* ==========================================================================
+       2. EVENTS & HOLIDAYS
+       ========================================================================== */
+    const SPECIAL_EVENTS = {
+      "2026-12-20": [{ title: "Santai Santai Kayuh 4.0", type: "activity", category: "Jemaah Event" }],
+      "2026-12-25": [{ title: "Christmas Day", type: "sg" }],
+      "2026-12-26": [{ title: "Al-Khair Youth Futsal Part 2", type: "activity", category: "Youth / Family" }],
+      "2026-12-31": [{ title: "Year-End Muhasabah", type: "islamic" }],
+      "2027-01-06": [{ title: "Israk & Mikraj", type: "islamic" }],
+      "2027-01-16": [{ title: "Cert. in Islamic Studies (Sisters)", type: "activity", category: "Youth / Family" }],
+      "2027-01-17": [{ title: "Cert. in Islamic Studies (Brothers)", type: "activity", category: "Youth / Family" }],
+      "2027-01-23": [{ title: "Nisfu Sya'ban", type: "islamic" }],
+      "2027-02-08": [{ title: "1 Ramadhan 1448H (Expected)", type: "islamic" }],
+      "2027-02-24": [{ title: "Nuzul Al-Quran", type: "islamic" }],
+      "2027-03-01": [{ title: "Last 10 Nights of Ramadhan", type: "islamic" }],
+      "2027-03-10": [{ title: "Hari Raya Aidilfitri", type: "islamic" }, { title: "Hari Raya Puasa (SG)", type: "sg" }],
+      "2027-05-08": [{ title: "1 Zulhijjah 1448H", type: "islamic" }],
+      "2027-05-16": [{ title: "Hari Arafah", type: "islamic" }],
+      "2027-05-17": [{ title: "Hari Raya Aidiladha", type: "islamic" }, { title: "Hari Raya Haji (SG)", type: "sg" }],
+      "2027-06-06": [{ title: "Awal Muharram 1449H", type: "islamic" }],
+      "2027-06-15": [{ title: "Hari Asyura", type: "islamic" }],
+      "2027-08-15": [{ title: "Maulidur Rasul", type: "islamic" }],
+      "2027-01-01": [{ title: "New Year's Day", type: "sg" }],
+      "2027-02-06": [{ title: "Chinese New Year (Day 1)", type: "sg" }],
+      "2027-02-07": [{ title: "Chinese New Year (Day 2)", type: "sg" }],
+      "2027-03-26": [{ title: "Good Friday", type: "sg" }],
+      "2027-05-01": [{ title: "Labour Day", type: "sg" }],
+      "2027-05-20": [{ title: "Vesak Day", type: "sg" }],
+      "2027-08-09": [{ title: "National Day", type: "sg" }],
+      "2027-10-29": [{ title: "Deepavali", type: "sg" }],
+      "2027-12-25": [{ title: "Christmas Day", type: "sg" }],
+      "2028-01-28": [{ title: "1 Ramadhan 1449H", type: "islamic" }],
+      "2028-02-27": [{ title: "Hari Raya Aidilfitri 1449H", type: "islamic" }, { title: "Hari Raya Puasa (SG)", type: "sg" }]
+    };
+
+    const WEEKLY_ALKHAIR_PROGRAMMES = {
+      0: [{ title: "Kuliah Subuh: Syarah Hadis", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Aqidah [English]", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      1: [{ title: "Kuliah Subuh: Sirah Nabawi", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Fiqh", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      2: [{ title: "Kuliah Subuh: Adabul Mufrad", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Dosa-Dosa Besar", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      3: [{ title: "Kuliah Subuh: Syamail Muhammadiyah", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Selawat Muslimah", type: "weekly", category: "Dhuha" }, { title: "Ngaji Bersama Al-Khair: Iqra Dewasa", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      4: [{ title: "Kuliah Subuh: Tazkiyatun Nafs", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Tafsir", type: "weekly", category: "Dhuha" }, { title: "Majlis Bacaan Yasin & Tahlil", type: "weekly", category: "Mingguan" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      5: [{ title: "Kuliah Subuh: Hadis-Hadis Akhlak", type: "weekly", category: "Subuh" }, { title: "Ngaji Iqra Kanak2 & Remaja", type: "weekly", category: "Fizikal" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }],
+      6: [{ title: "Kuliah Subuh: Tadabbur Al-Quran", type: "weekly", category: "Subuh" }, { title: "Kuliah Dhuha: Bahasa Arab", type: "weekly", category: "Dhuha" }, { title: "Quran Time! 1-to-1 Ngaji Online", type: "weekly", category: "Online" }]
+    };
+
+    const MOE_HOLIDAY_RANGES = [
+      { start: "2026-12-01", end: "2026-12-31", label: "MOE Year-End Holidays" },
+      { start: "2027-03-13", end: "2027-03-21", label: "MOE Term 1 Holidays" },
+      { start: "2027-05-29", end: "2027-06-27", label: "MOE Mid-Year Holidays" },
+      { start: "2027-09-04", end: "2027-09-12", label: "MOE Term 3 Holidays" },
+      { start: "2027-11-20", end: "2027-12-31", label: "MOE Year-End Holidays" }
+    ];
+
+    const DEFAULT_ACTIVITIES = [
+      { id: "act-1", date: "2026-12-20", title: "Santai Santai Kayuh 4.0", category: "Jemaah Event", status: "Active" },
+      { id: "act-2", date: "2026-12-26", title: "Youth Futsal Part 2", category: "Youth / Family", status: "Active" },
+      { id: "act-3", date: "2027-02-08", title: "1st Night Terawih", category: "Ramadhan / Raya", status: "Active" }
+    ];
+
+    let mosqueActivities = loadActivities();
+
+    function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function safeSet(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
+
+    function loadActivities() {
+      try {
+        const raw = safeGet(STORAGE_KEY_ACTIVITIES);
+        if (!raw) { safeSet(STORAGE_KEY_ACTIVITIES, JSON.stringify(DEFAULT_ACTIVITIES)); return [...DEFAULT_ACTIVITIES]; }
+        const parsed = JSON.parse(raw);
+        // Map old data to ensure status field exists
+        const sanitized = Array.isArray(parsed) ? parsed.map(a => ({ ...a, status: a.status || "Active" })) : [];
+        return sanitized.length ? sanitized : [...DEFAULT_ACTIVITIES];
+      } catch (e) { return [...DEFAULT_ACTIVITIES]; }
+    }
+
+    function persistActivities() { safeSet(STORAGE_KEY_ACTIVITIES, JSON.stringify(mosqueActivities)); }
+
+    /* ==========================================================================
+       3. HIJRI CONVERTER & PRAYER TIMES
+       ========================================================================== */
+    function getHijriParts(dateObj) {
+      const jd = Math.floor(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) / 86400000) + 2440588;
+      let l = jd - 1948440 + 10632;
+      const n = Math.floor((l - 1) / 10631);
+      l = l - 10631 * n + 354;
+      const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+      l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+      const month = Math.floor((24 * l) / 709);
+      const day = l - Math.floor((709 * month) / 24);
+      const year = 30 * n + j - 30;
+      return { day, month, monthName: HIJRI_MONTHS_FULL[month - 1] || "Muharram", year };
+    }
+
+    function getSingaporePrayerTimes(dateObj) {
+      const lat = 1.3521, lng = 103.8198, tz = 8;
+      const startOfYear = new Date(dateObj.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((dateObj - startOfYear) / 86400000);
+      const deg2rad = (d) => (d * Math.PI) / 180, rad2deg = (r) => (r * 180) / Math.PI;
+      const gamma = ((2 * Math.PI) / 365) * (dayOfYear - 1);
+      const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+      const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+      const solarNoonMin = 720 - 4 * lng - eqTime + tz * 60;
+      const hourAngleForElevation = (elevDeg) => {
+        const cosH = (Math.sin(deg2rad(elevDeg)) - Math.sin(deg2rad(lat)) * Math.sin(decl)) / (Math.cos(deg2rad(lat)) * Math.cos(decl));
+        return rad2deg(Math.acos(Math.max(-1, Math.min(1, cosH)))) * 4;
+      };
+      const fajrMin = solarNoonMin - hourAngleForElevation(-20.0);
+      const syurukMin = solarNoonMin - hourAngleForElevation(-0.833);
+      const dhuhrMin = solarNoonMin + 2;
+      const asrTargetAngle = rad2deg(Math.atan(1 / (1 + Math.tan(Math.abs(deg2rad(lat) - decl)))));
+      const asrMin = solarNoonMin + hourAngleForElevation(asrTargetAngle);
+      const maghribMin = solarNoonMin + hourAngleForElevation(-0.833) + 2;
+      const ishaMin = solarNoonMin + hourAngleForElevation(-18.0);
+      const toHHMM = (totalMins) => {
+        let m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        return { text: `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, totalMins: m };
+      };
+      return [
+        { key: "fajr", label: "Fajr", sub: "Azan", isPrayer: true, ...toHHMM(fajrMin) },
+        { key: "syuruk", label: "Syuruk", sub: "Sunrise", isPrayer: false, ...toHHMM(syurukMin) },
+        { key: "dhuhr", label: "Dhuhr", sub: "Azan", isPrayer: true, ...toHHMM(dhuhrMin) },
+        { key: "asr", label: "Asr", sub: "Azan", isPrayer: true, ...toHHMM(asrMin) },
+        { key: "maghrib", label: "Maghrib", sub: "Azan", isPrayer: true, ...toHHMM(maghribMin) },
+        { key: "isha", label: "Isha", sub: "Azan", isPrayer: true, ...toHHMM(ishaMin) }
+      ];
+    }
+
+    /* ==========================================================================
+       4. MILESTONES & CLOCK
+       ========================================================================== */
+    const MILESTONES = [
+      { id: "ramadhan1448", title: "🌙 Countdown to Ramadhan 1448H", sub: "Expected 8 February 2027", target: new Date("2027-02-08T00:00:00+08:00").getTime() },
+      { id: "raya1448", title: "✨ Countdown to Hari Raya Aidilfitri 1448H", sub: "Expected 10 March 2027", target: new Date("2027-03-10T00:00:00+08:00").getTime() },
+      { id: "ramadhan1449", title: "🌙 Countdown to Next Ramadhan 1449H", sub: "Expected 28 January 2028", target: new Date("2028-01-28T00:00:00+08:00").getTime() }
+    ];
+
+    function setMilestonePreview(mode) { milestonePreviewMode = mode; updateClockAndPrayers(); showToast(mode === "auto" ? "Milestone set to Automatic" : "Previewing milestone stage"); }
+
+    function updateMilestoneBanner(nowMs) {
+      let active = null;
+      if (milestonePreviewMode !== "auto") active = MILESTONES.find((m) => m.id === milestonePreviewMode) || MILESTONES[0];
+      else active = MILESTONES.find((m) => m.target > nowMs) || MILESTONES[MILESTONES.length - 1];
+      
+      document.getElementById("milestoneHeading").textContent = active.title;
+      document.getElementById("milestoneSub").textContent = active.sub;
+      
+      const diff = Math.max(0, active.target - nowMs);
+      const totalSecs = Math.floor(diff / 1000);
+      document.getElementById("cdDays").textContent = String(Math.floor(totalSecs / 86400)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(totalSecs % 60).padStart(2, "0");
+    }
+
+    function updateClockAndPrayers() {
+      const now = new Date();
+      const sgtStr = now.toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      const dateLabel = now.toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      const hijriNow = getHijriParts(now);
+
+      document.getElementById("liveClockPill").textContent = `🕒 ${dateLabel} • ${sgtStr} SGT`;
+      document.getElementById("liveHijriPill").textContent = `🌙 (${hijriNow.day} ${hijriNow.monthName} ${hijriNow.year}H)`;
+
+      updateMilestoneBanner(now.getTime());
+
+      const todayPrayers = getSingaporePrayerTimes(now);
+      const nowSecsToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      let nextPrayer = todayPrayers.find((p) => p.isPrayer && p.totalMins * 60 > nowSecsToday);
+      let secsRemaining = 0;
+
+      if (nextPrayer) {
+        secsRemaining = nextPrayer.totalMins * 60 - nowSecsToday;
+      } else {
+        const tomorrow = new Date(now); tomorrow.setDate(tomorrow.getDate() + 1);
+        nextPrayer = getSingaporePrayerTimes(tomorrow)[0];
+        secsRemaining = 86400 - nowSecsToday + nextPrayer.totalMins * 60;
+      }
+
+      const remH = Math.floor(secsRemaining / 3600), remM = Math.floor((secsRemaining % 3600) / 60), remS = secsRemaining % 60;
+      document.getElementById("nextPrayerCountdownPill").textContent = remH > 0 ? `Next: ${nextPrayer.label} in ${remH}h ${remM}m` : `Next: ${nextPrayer.label} in ${remM}m ${remS}s`;
+
+      const prayerGrid = document.getElementById("prayerGrid");
+      if (prayerGrid) {
+        prayerGrid.innerHTML = todayPrayers.map((p) => {
+          const isNext = nextPrayer && p.key === nextPrayer.key;
+          return `
+            <div class="prayer-tile ${isNext ? "next-prayer" : ""}">
+              <div class="prayer-name">${p.label}</div>
+              <div class="prayer-time">${p.text}</div>
+              <div class="prayer-sub">${p.sub}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const prepKey = `${now.toDateString()}-${nextPrayer.key}`;
+      if (secsRemaining <= 1800 && secsRemaining > 0 && dismissedPrepKey !== prepKey) {
+        document.getElementById("prepAlertBanner").classList.add("visible");
+        document.getElementById("prepAlertTitle").textContent = `⏳ 30-Min Prep: ${nextPrayer.label} in ${remM}m`;
+        document.getElementById("prepAlertDesc").textContent = `Azan at ${nextPrayer.text} SGT.`;
+      }
+    }
+
+    function triggerSamplePrepAlert() {
+      dismissedPrepKey = null;
+      document.getElementById("prepAlertBanner").classList.add("visible");
+      document.getElementById("prepAlertTitle").textContent = "⏳ Sample Alert: 30-Min Prep Window";
+      document.getElementById("prepAlertDesc").textContent = "This calm banner appears automatically before Azan.";
+    }
+
+    function dismissPrepAlert() {
+      document.getElementById("prepAlertBanner").classList.remove("visible");
+      const now = new Date(), todayPrayers = getSingaporePrayerTimes(now), nowSecsToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      dismissedPrepKey = `${now.toDateString()}-${(todayPrayers.find((p) => p.isPrayer && p.totalMins * 60 > nowSecsToday) || todayPrayers[0]).key}`;
+    }
+
+    /* ==========================================================================
+       5. CALENDAR RENDERING
+       ========================================================================== */
+    function toDateKey(year, monthZeroIndexed, day) { return `${year}-${String(monthZeroIndexed + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`; }
+
+    function getEventsForDate(dateKey) {
+      const items = [];
+      const base = SPECIAL_EVENTS[dateKey] || [];
+      base.forEach((ev) => {
+        if (ev.type === "islamic" && activeLayers.islamic) items.push(ev);
+        if (ev.type === "sg" && activeLayers.sg) items.push(ev);
+        if (ev.type === "activity") items.push(ev);
+      });
+
+      if (activeLayers.moe) {
+        const moeMatch = MOE_HOLIDAY_RANGES.find((r) => dateKey >= r.start && dateKey <= r.end);
+        if (moeMatch) items.push({ title: moeMatch.label, type: "moe" });
+      }
+
+      if (activeLayers.weekly) {
+        const [yy, mm, dd] = dateKey.split("-").map(Number);
+        const dow = new Date(yy, mm - 1, dd).getDay();
+        (WEEKLY_ALKHAIR_PROGRAMMES[dow] || []).forEach((w) => items.push(w));
+      }
+
+      mosqueActivities.filter((a) => a.date === dateKey).forEach((a) => {
+        if (!items.some((existing) => existing.title === a.title)) items.push({ title: a.title, type: "activity", category: a.category, id: a.id, status: a.status });
+      });
+
+      return items;
+    }
+
+    function populateMonthJumpSelect() {
+      const sel = document.getElementById("monthJumpSelect");
+      const options = [{ y: 2026, m: 11, label: "Dec 2026" }];
+      for (let m = 0; m < 12; m++) options.push({ y: 2027, m, label: `${MONTH_NAMES[m].slice(0, 3)} 2027` });
+      for (let m = 0; m < 12; m++) options.push({ y: 2028, m, label: `${MONTH_NAMES[m].slice(0, 3)} 2028` });
+      sel.innerHTML = options.map((o) => `<option value="${o.y}-${o.m}" ${o.y === viewYear && o.m === viewMonth ? "selected" : ""}>${o.label}</option>`).join("");
+    }
+
+    function jumpToSelectedMonth() {
+      const [y, m] = document.getElementById("monthJumpSelect").value.split("-").map(Number);
+      viewYear = y; viewMonth = m; renderAll();
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; } else if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderAll();
+    }
+
+    function goToDefaultStart() {
+      const today = new Date();
+      if (today >= new Date("2026-12-01") && today <= new Date("2028-12-31")) {
+        viewYear = today.getFullYear(); viewMonth = today.getMonth();
+        selectedDateStr = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+      } else {
+        viewYear = 2026; viewMonth = 11; selectedDateStr = "2026-12-05";
+      }
+      renderAll();
+      showToast("Jumped to today");
+    }
+
+    function toggleLayer(layerKey) {
+      activeLayers[layerKey] = !activeLayers[layerKey];
+      document.getElementById("filterIslamicBtn").classList.toggle("active", activeLayers.islamic);
+      document.getElementById("filterSgBtn").classList.toggle("active", activeLayers.sg);
+      document.getElementById("filterMoeBtn").classList.toggle("active", activeLayers.moe);
+      renderAll();
+    }
+
+    function renderCalendar() {
+      populateMonthJumpSelect();
+      document.getElementById("calMonthTitle").textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const lastDay = new Date(viewYear, viewMonth + 1, 0);
+      const hStart = getHijriParts(firstDay);
+      const hEnd = getHijriParts(lastDay);
+
+      const hijriSpanLabel = hStart.monthName === hEnd.monthName ? `(${hStart.monthName} ${hStart.year}H)` : `(${hStart.monthName} – ${hEnd.monthName} ${hEnd.year}H)`;
+      document.getElementById("calHijriSpan").textContent = hijriSpanLabel;
+
+      const grid = document.getElementById("calendarDaysGrid");
+      const startWeekday = (firstDay.getDay() + 6) % 7; 
+      const totalDays = lastDay.getDate();
+      const todayKey = toDateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+
+      let html = "";
+      for (let i = 0; i < startWeekday; i++) html += `<div class="day-cell empty"></div>`;
+
+      const monthPrintNotes = [];
+
+      for (let d = 1; d <= totalDays; d++) {
+        const dateObj = new Date(viewYear, viewMonth, d);
+        const dateKey = toDateKey(viewYear, viewMonth, d);
+        const hijri = getHijriParts(dateObj);
+        const isFriday = dateObj.getDay() === 5;
+        const isSelected = dateKey === selectedDateStr;
+        const isToday = dateKey === todayKey;
+        
+        const events = getEventsForDate(dateKey);
+        events.forEach((ev) => {
+          if (ev.type !== "moe") monthPrintNotes.push(`${d} ${MONTH_NAMES[viewMonth].slice(0, 3)}: ${ev.title}`);
+        });
+
+        html += `
+          <div class="day-cell ${isFriday ? "friday" : ""} ${isSelected ? "selected" : ""} ${isToday ? "today" : ""}" onclick="selectCalendarDate('${dateKey}')">
+            <span class="greg-num">${d}</span>
+            <span class="hijri-tag">${hijri.day} ${hijri.monthName}</span>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      const printBox = document.getElementById("printMonthSummary");
+      printBox.innerHTML = `<strong>${MONTH_NAMES[viewMonth]} ${viewYear} Highlights:</strong> ` + (monthPrintNotes.length ? monthPrintNotes.join(" • ") : "No special activities.");
+    }
+
+    function selectCalendarDate(dateKey) {
+      selectedDateStr = dateKey;
+      document.getElementById("activityDateInput").value = dateKey;
+      renderAll();
+    }
+
+    function renderSelectedDayPanel() {
+      const [y, m, d] = selectedDateStr.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const hijri = getHijriParts(dateObj);
+
+      const weekdayFull = dateObj.toLocaleDateString("en-SG", { weekday: "long" });
+      document.getElementById("selectedDayWeekdayBadge").textContent = dateObj.getDay() === 5 ? "Jumaat" : weekdayFull;
+
+      document.getElementById("selectedGregText").textContent = dateObj.toLocaleDateString("en-SG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("selectedHijriText").textContent = `(${hijri.day} ${hijri.monthName} ${hijri.year}H)`;
+
+      const events = getEventsForDate(selectedDateStr);
+      const listEl = document.getElementById("selectedEventsList");
+      
+      if (!events.length) {
+        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">No activities scheduled.</div>`;
+      } else {
+        listEl.innerHTML = events.map((ev) => {
+          let color = "var(--accent-primary)";
+          if (ev.type === "islamic") color = "#4ade80";
+          if (ev.type === "sg") color = "#fbbf24";
+          if (ev.type === "moe") color = "#60a5fa";
+
+          const isCancelled = ev.status === "Cancelled" || ev.status === "Closed";
+          const titleStyle = isCancelled ? 'text-decoration: line-through; color: var(--text-muted);' : '';
+          const badge = isCancelled ? `<span class="pill pill-cancelled" style="margin-left:0.5rem; font-size:0.6rem; padding:0.1rem 0.3rem;">${ev.status.toUpperCase()}</span>` : '';
+
+          return `
+            <div style="background:var(--bg-card); border-left:3px solid ${color}; padding:0.42rem 0.6rem; border-radius:8px; font-size:0.8rem; opacity: ${isCancelled ? '0.7' : '1'};">
+              <strong style="${titleStyle}">${ev.title}</strong>${badge}
+              ${ev.category ? `<span style="color:var(--text-muted); font-size:0.72rem; display:block;">${ev.category}</span>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderActivitiesList() {
+      const container = document.getElementById("activitiesListContainer");
+      document.getElementById("activityCountPill").textContent = `${mosqueActivities.length} Items`;
+
+      if (!mosqueActivities.length) {
+        container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">No custom activities.</div>`;
+        return;
+      }
+
+      const sorted = [...mosqueActivities].sort((a, b) => a.date.localeCompare(b.date));
+      container.innerHTML = sorted.map((act) => {
+        const isCancelled = act.status === "Cancelled" || act.status === "Closed";
+        const titleStyle = isCancelled ? 'text-decoration: line-through; color: var(--text-muted);' : '';
+        const badge = isCancelled ? `<span class="pill pill-cancelled" style="font-size:0.65rem; padding:0.1rem 0.4rem; margin-top:0.2rem;">${act.status.toUpperCase()}</span>` : '';
+
+        return `
+          <div class="activity-item ${isCancelled ? 'is-cancelled' : ''}">
+            <div class="activity-item-top">
+              <div style="flex:1;">
+                <div class="title-text" style="font-size:0.84rem; font-weight:700; ${titleStyle}">${act.title}</div>
+                <div style="font-size:0.73rem; color:var(--text-muted); margin-top:0.2rem;">📅 ${act.date} • ${act.category}</div>
+                ${badge}
+              </div>
+              <div style="display:flex; gap:0.3rem;">
+                <button class="btn btn-sm" onclick="startEditActivity('${act.id}')" title="Edit">✏️</button>
+                <button class="btn btn-sm" onclick="deleteActivity('${act.id}')" title="Delete">🗑</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function saveMosqueActivity() {
+      const title = (document.getElementById("activityTitleInput").value || "").trim();
+      const date = document.getElementById("activityDateInput").value || selectedDateStr;
+      const category = document.getElementById("activityCategoryInput").value;
+      const status = document.getElementById("activityStatusInput").value;
+
+      if (!title) { showToast("Please enter a title"); return; }
+
+      if (editingActivityId) {
+        const idx = mosqueActivities.findIndex((a) => a.id === editingActivityId);
+        if (idx !== -1) mosqueActivities[idx] = { ...mosqueActivities[idx], title, date, category, status };
+        editingActivityId = null;
+        document.getElementById("saveActivityBtn").textContent = "Save";
+        document.getElementById("cancelEditBtn").style.display = "none";
+        document.getElementById("formTitle").textContent = "+ Add New Activity";
+        showToast("Activity updated");
+      } else {
+        mosqueActivities.push({ id: "act-" + Date.now(), title, date, category, status });
+        showToast("Added to calendar");
+      }
+
+      document.getElementById("activityTitleInput").value = "";
+      selectedDateStr = date;
+      const [y, m] = date.split("-").map(Number);
+      if (y && m) { viewYear = y; viewMonth = m - 1; }
+      persistActivities();
+      renderAll();
+    }
+
+    function startEditActivity(id) {
+      const act = mosqueActivities.find((a) => a.id === id);
+      if (!act) return;
+      editingActivityId = id;
+      document.getElementById("activityTitleInput").value = act.title;
+      document.getElementById("activityDateInput").value = act.date;
+      document.getElementById("activityCategoryInput").value = act.category;
+      document.getElementById("activityStatusInput").value = act.status || "Active";
+      document.getElementById("saveActivityBtn").textContent = "Update";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      document.getElementById("formTitle").textContent = "✏️ Edit Activity";
+    }
+
+    function cancelEditActivity() {
+      editingActivityId = null;
+      document.getElementById("activityTitleInput").value = "";
+      document.getElementById("saveActivityBtn").textContent = "Save";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("formTitle").textContent = "+ Add New Activity";
+    }
+
+    function deleteActivity(id) {
+      mosqueActivities = mosqueActivities.filter((a) => a.id !== id);
+      if (editingActivityId === id) cancelEditActivity();
+      persistActivities();
+      renderAll();
+      showToast("Activity removed");
+    }
+
+    /* ==========================================================================
+       6. BACKUP & RESTORE
+       ========================================================================== */
+    function exportBackup() {
+      const payload = { app: "Al-Khair Companion", exportedAt: new Date().toISOString(), activities: mosqueActivities };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `alkhair-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded");
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.activities;
+          if (!Array.isArray(list)) throw new Error("Invalid format");
+          mosqueActivities = list;
+          persistActivities();
+          renderAll();
+          showToast(`Restored ${list.length} activities`);
+        } catch (err) { showToast("Invalid backup file"); }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* ==========================================================================
+       7. THEME, MODALS & QR
+       ========================================================================== */
+    function applyTheme(themeName) {
+      document.documentElement.setAttribute("data-theme", themeName);
+      safeSet(STORAGE_KEY_THEME, themeName);
+      document.querySelectorAll(".theme-dot").forEach((dot) => {
+        dot.classList.toggle("active", dot.getAttribute("data-set-theme") === themeName);
+      });
+    }
+
+    function applySavedTheme() { applyTheme(safeGet(STORAGE_KEY_THEME) || "green"); }
+
+    document.querySelectorAll(".theme-dot").forEach((dot) => {
+      dot.addEventListener("click", () => applyTheme(dot.getAttribute("data-set-theme")));
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function getDefaultShareUrl() {
+      const href = window.location.href || "";
+      if (href.startsWith("http://") || href.startsWith("https://")) return href.split("#")[0];
+      return "https://dzulart.github.io/al-khair-companion/";
+    }
+
+    function openQrModal() {
+      document.getElementById("qrDisplayUrl").textContent = getDefaultShareUrl();
+      renderPageQrCode();
+      openModal("qrModal");
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById("qrCodeCanvas");
+      const link = document.createElement("a");
+      link.download = "al-khair-qr.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function renderPageQrCode() {
+      const url = getDefaultShareUrl();
+      const canvas = document.getElementById("qrCodeCanvas");
+      const ctx = canvas.getContext("2d");
+      const size = 29, scale = Math.floor(canvas.width / size), offset = Math.floor((canvas.width - size * scale) / 2);
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const setModule = (r, c, dark, isReserved = true) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) { matrix[r][c] = dark ? 1 : 0; if (isReserved) reserved[r][c] = true; }
+      };
+
+      const drawFinder = (topR, topC) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const rr = topR + r, cc = topC + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          setModule(rr, cc, r >= 0 && r <= 6 && c >= 0 && c <= 6 ? onBorder || onCenter : false, true);
+        }
+      };
+
+      drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setModule(20 + r, 20 + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0), true);
+      for (let i = 8; i < size - 8; i++) { setModule(6, i, i % 2 === 0, true); setModule(i, 6, i % 2 === 0, true); }
+      setModule(size - 8, 8, true, true);
+
+      for (let i = 0; i < 9; i++) { if (i < size) { reserved[8][i] = true; reserved[i][8] = true; } }
+      for (let i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
+
+      const encoder = new TextEncoder(), bytes = Array.from(encoder.encode(url)).slice(0, 53), bits = [];
+      const pushBits = (val, len) => { for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); };
+
+      pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach((b) => pushBits(b, 8));
+      for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
+      while (bits.length % 8 !== 0 && bits.length < 440) bits.push(0);
+      let padIdx = 0;
+      while (bits.length < 440) { pushBits([0xec, 0x11][padIdx % 2], 8); padIdx++; }
+
+      const dataBytes = [];
+      for (let i = 0; i < 55; i++) { let val = 0; for (let b = 0; b < 8; b++) val = (val << 1) | bits[i * 8 + b]; dataBytes.push(val); }
+
+      const gfExp = new Array(512), gfLog = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
+
+      let gen = [1];
+      for (let i = 0; i < 15; i++) {
+        const nextGen = new Array(gen.length + 1).fill(0), factor = gfExp[i];
+        for (let j = 0; j < gen.length; j++) { nextGen[j] ^= gen[j]; nextGen[j + 1] ^= gfMul(gen[j], factor); }
+        gen = nextGen;
+      }
+
+      const msgPoly = [...dataBytes, ...new Array(15).fill(0)];
+      for (let i = 0; i < dataBytes.length; i++) {
+        const coef = msgPoly[i];
+        if (coef !== 0) for (let j = 0; j < gen.length; j++) msgPoly[i + j] ^= gfMul(gen[j], coef);
+      }
+      const allCodewords = [...dataBytes, ...msgPoly.slice(dataBytes.length)], finalBits = [];
+      allCodewords.forEach((cw) => { for (let b = 7; b >= 0; b--) finalBits.push((cw >> b) & 1); });
+
+      let bitCursor = 0, upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = upward ? size - 1 - step : step;
+          for (let cOffset = 0; cOffset <= 1; cOffset++) {
+            const c = col - cOffset;
+            if (!reserved[row][c]) matrix[row][c] = ((row + c) % 2 === 0 ? 1 : 0) ^ (bitCursor < finalBits.length ? finalBits[bitCursor++] : 0);
+          }
+        }
+        upward = !upward;
+      }
+
+      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const topLeftCoords = [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8], [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]];
+      formatBits.forEach((fb, idx) => { const [r, c] = topLeftCoords[idx]; matrix[r][c] = fb; });
+      for (let i = 0; i < 8; i++) matrix[size - 1 - i][8] = formatBits[i];
+      for (let i = 0; i < 7; i++) matrix[8][size - 7 + i] = formatBits[8 + i];
+
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0b1712";
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (matrix[r][c] === 1) ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+    }
+
+    function copyFeedbackText() {
+      const topic = document.getElementById("feedbackTopicInput").value || "General";
+      const msg = document.getElementById("feedbackMessageInput").value || "";
+      const text = `Feedback: ${topic}\n${msg}`;
+      navigator.clipboard.writeText(text).then(() => showToast("Copied"));
+    }
+
+    /* ==========================================================================
+       8. TOAST & INIT
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderAll() {
+      renderCalendar();
+      renderSelectedDayPanel();
+      renderActivitiesList();
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try { applySavedTheme(); } catch (e) { console.error(e); }
+      
+      const today = new Date();
+      if (today >= new Date("2026-12-01") && today <= new Date("2028-12-31")) {
+        selectedDateStr = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+      } else {
+        selectedDateStr = "2026-12-05";
+        viewYear = 2026;
+        viewMonth = 11;
+      }
+      
+      document.getElementById("activityDateInput").value = selectedDateStr;
+      
+      try { renderAll(); } catch (e) { console.error("Render error:", e); }
+      updateClockAndPrayers();
+      setInterval(updateClockAndPrayers, 1000);
+    });
+  </script>
+</body>
+</html>
