@@ -1,6 +1,6 @@
 {
   "name": "Al-Khair Companion — Mosque & Jemaah Calendar",
-  "short_name": "Al-Khair",
+  "short_name": "Companion",
   "description": "Singapore Mosque & Jemaah Calendar with prayer times, Hijri dates and activity management.",
   "start_url": "./index.html",
   "scope": "./",
