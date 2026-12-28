@@ -19,8 +19,9 @@
             --accent-hover: #f2d275;
             --accent-contrast: #0b1913;
             --accent-soft: rgba(229, 193, 88, 0.14);
-            --islamic: #34d399;
-            --sg: #e5c158;
+            --islamic: #c084fc;
+            --activities: #34d399;
+            --sg: #ef4444;
             --moe: #60a5fa;
             --danger: #f43f5e;
             --highlight: #f5c84c;
@@ -38,8 +39,9 @@
             --accent-hover: #7dd3fc;
             --accent-contrast: #08101e;
             --accent-soft: rgba(56, 189, 248, 0.14);
-            --islamic: #34d399;
-            --sg: #facc15;
+            --islamic: #c084fc;
+            --activities: #34d399;
+            --sg: #ef4444;
             --moe: #60a5fa;
             --danger: #fb7185;
             --highlight: #38bdf8;
@@ -57,8 +59,9 @@
             --accent-hover: #facc15;
             --accent-contrast: #14120e;
             --accent-soft: rgba(234, 179, 8, 0.15);
-            --islamic: #34d399;
-            --sg: #eab308;
+            --islamic: #c084fc;
+            --activities: #34d399;
+            --sg: #ef4444;
             --moe: #60a5fa;
             --danger: #f87171;
             --highlight: #eab308;
@@ -76,8 +79,9 @@
             --accent-hover: #ffffff;
             --accent-contrast: #111315;
             --accent-soft: rgba(212, 216, 223, 0.12);
-            --islamic: #34d399;
-            --sg: #e5c158;
+            --islamic: #c084fc;
+            --activities: #34d399;
+            --sg: #ef4444;
             --moe: #60a5fa;
             --danger: #f87171;
             --highlight: #e5c158;
@@ -284,7 +288,7 @@
             padding: 4px 0;
             text-transform: uppercase;
         }
-        .cal-dow.fri { color: var(--islamic); }
+        .cal-dow.fri { color: var(--activities); }
         .cal-cell {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -369,6 +373,7 @@
         .act-card.moe { border-left-color: var(--moe); }
         .act-card.sg { border-left-color: var(--sg); }
         .act-card.islamic { border-left-color: var(--islamic); }
+        .act-card.activity { border-left-color: var(--activities); }
         .act-title { font-size: 13.5px; font-weight: 700; margin: 0; }
         .act-meta { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
         .act-cat { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
@@ -576,9 +581,10 @@
                 </div>
             </div>
             <div class="legend-row">
-                <span class="legend-pill"><span class="dot" style="background:var(--islamic);"></span> Islamic</span>
-                <span class="legend-pill"><span class="dot" style="background:var(--sg);"></span> SG Holidays</span>
-                <span class="legend-pill"><span class="dot" style="background:var(--moe);"></span> MOE</span>
+                <span class="legend-pill"><span class="dot" style="background:var(--activities);"></span> Activities / Programmes</span>
+                <span class="legend-pill"><span class="dot" style="background:var(--islamic);"></span> Islamic Occasions</span>
+                <span class="legend-pill"><span class="dot" style="background:var(--sg);"></span> SG Public Holidays</span>
+                <span class="legend-pill"><span class="dot" style="background:var(--moe);"></span> MOE School Holidays</span>
             </div>
             <div class="cal-dow-grid">
                 <div class="cal-dow">MON</div>
@@ -883,7 +889,7 @@
             for (let d = 1; d <= last.getDate(); d++) {
                 const cur = new Date(y, m, d);
                 const iso = toISO(cur);
-                const hasAct = activities.some(a => a.date === iso && a.status !== 'Cancelled') || !!RECURRING_WEEKLY[cur.getDay()];
+                const hasAct = activities.some(a => a.date === iso && a.status !== 'Cancelled') || (RECURRING_WEEKLY[cur.getDay()] || []).length > 0;
                 const hol = HOLIDAYS.find(h => h.date === iso);
                 const moe = isMoeHoliday(iso);
                 const cls = ['cal-cell'];
@@ -891,7 +897,8 @@
                 if (iso === todayIso) cls.push('today');
 
                 let dots = '';
-                if (hasAct || (hol && hol.type === 'islamic')) dots += `<span class="dot" style="background:var(--islamic);"></span>`;
+                if (hasAct) dots += `<span class="dot" style="background:var(--activities);"></span>`;
+                if (hol && hol.type === 'islamic') dots += `<span class="dot" style="background:var(--islamic);"></span>`;
                 if (hol && hol.type === 'sg') dots += `<span class="dot" style="background:var(--sg);"></span>`;
                 if (moe) dots += `<span class="dot" style="background:var(--moe);"></span>`;
 
@@ -923,7 +930,7 @@
             const list = document.getElementById('selectedActivityList');
             const items = [];
             (RECURRING_WEEKLY[d.getDay()] || []).forEach(r => items.push({ ...r, kind: 'recurring' }));
-            activities.filter(a => a.date === selectedDateStr).forEach(a => items.push({ ...a, kind: 'islamic' }));
+            activities.filter(a => a.date === selectedDateStr).forEach(a => items.push({ ...a, kind: 'activity' }));
             HOLIDAYS.filter(h => h.date === selectedDateStr).forEach(h => items.push({ title: h.title, category: h.type === 'sg' ? 'SG Public Holiday' : 'Islamic Date', kind: h.type }));
             if (isMoeHoliday(selectedDateStr)) items.push({ title: 'MOE Year-End Holidays', category: '', kind: 'moe' });
 
@@ -932,7 +939,7 @@
                 return;
             }
             list.innerHTML = items.map(it => `
-                <div class="act-card ${it.kind === 'moe' ? 'moe' : it.kind === 'sg' ? 'sg' : 'islamic'}">
+                <div class="act-card ${it.kind === 'moe' ? 'moe' : it.kind === 'sg' ? 'sg' : it.kind === 'islamic' ? 'islamic' : 'activity'}">
                     <div class="act-title">${esc(it.title)}</div>
                     ${(it.time || it.host || it.venue) ? `<div class="act-meta">
                         ${it.time ? `<span>🕒 ${esc(it.time)}</span>` : ''}
